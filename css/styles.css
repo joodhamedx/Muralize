@@ -42,6 +42,18 @@
   --step-4: clamp(2.2rem, 1.7rem + 2.6vw, 4.1rem);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Motion timings. --motion-speed is set from js/config.js (motion.speed): higher = slower. */
+  --motion-speed: 1;
+  --m-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --m-fade: calc(0.75s * var(--motion-speed));     /* fade up of content blocks */
+  --m-rise: 20px;                                  /* how far blocks travel as they fade in */
+  --m-stagger: calc(100ms * var(--motion-speed));  /* gap between items in a group */
+  --m-wipe: calc(1.1s * var(--motion-speed));      /* paint wipe on images */
+  --m-text: calc(0.9s * var(--motion-speed));      /* heading lines and hero words */
+  --m-line: calc(1.1s * var(--motion-speed));      /* tape lines and dividers */
+  --m-hover: calc(0.45s * var(--motion-speed));    /* button fill, link underline, card lift */
+  --m-marquee: calc(70s * var(--motion-speed));    /* one full loop of the marquee */
   color-scheme: light;
 }
 
@@ -124,27 +136,46 @@ ul, ol { margin: 0; padding: 0; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 48px; padding: 12px 24px; border-radius: var(--radius); border: 1px solid transparent;
   font-size: var(--step-0); font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap;
-  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), opacity .2s;
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: background-color .2s var(--ease), color calc(var(--m-hover) * .8) var(--ease), border-color var(--m-hover) var(--ease), opacity .2s, transform .3s var(--ease);
 }
+/* Hover fill: a band of colour paints across from the reading start (flips in Arabic). */
+.btn::before {
+  content: ''; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
+  background: var(--signature); transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--m-hover) var(--m-ease);
+}
+[dir="rtl"] .btn::before { transform-origin: right center; }
+.btn:active:not([disabled]) { transform: scale(0.98); }
+.btn[disabled]::before { display: none; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 .btn-primary { background: var(--signature); color: var(--plaster); }
-.btn-primary:hover { background: var(--fg); color: var(--bg); }
+.btn-primary::before { background: var(--fg); }
+.btn-primary:hover { color: var(--bg); }
 .btn-secondary { background: transparent; color: var(--fg); border-color: var(--line-strong); }
-.btn-secondary:hover { background: var(--fg); color: var(--bg); }
+.btn-secondary:hover { color: var(--plaster); border-color: var(--signature); }
 .btn-quiet { background: transparent; color: var(--fg); border-color: var(--stone); }
-.btn-quiet:hover { border-color: var(--fg); }
+.btn-quiet:hover { color: var(--plaster); border-color: var(--signature); }
+@media (hover: hover) { .btn:not([disabled]):hover::before { transform: scaleX(1); } }
+@media (hover: none) { .btn-primary:hover { color: var(--plaster); } .btn-secondary:hover, .btn-quiet:hover { color: var(--fg); } }
 .btn-small { min-height: 40px; padding: 8px 16px; font-size: var(--step--1); }
 .btn-block { width: 100%; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .arrow { display: inline-block; transition: transform .2s var(--ease); }
 [dir="rtl"] .arrow { transform: scaleX(-1); }
-.text-link { display: inline-flex; gap: 8px; align-items: center; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--stone); padding-bottom: 2px; }
-.text-link:hover { border-color: var(--fg); }
+.text-link { position: relative; display: inline-flex; gap: 8px; align-items: center; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--stone); padding-bottom: 2px; }
+/* Underline draws in from the start of the line on hover. */
+.text-link::after, .footer-links a::after, .nav-list a:not(.btn)::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left center; transition: transform var(--m-hover) var(--m-ease); pointer-events: none;
+}
+[dir="rtl"] .text-link::after, [dir="rtl"] .footer-links a::after, [dir="rtl"] .nav-list a:not(.btn)::after { transform-origin: right center; }
+.text-link:hover::after, .footer-links a:hover::after, .footer-links a:focus-visible::after, .text-link:focus-visible::after { transform: scaleX(1); }
 .wa-icon { width: 18px; height: 18px; flex: none; }
 .wa-icon svg, .wa-icon { fill: currentColor; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); transition: background-color .25s var(--ease); }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); transition: background-color .25s var(--ease), border-color .4s var(--ease), transform calc(.5s * var(--motion-speed)) var(--m-ease); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--header-h); }
 .logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
 .logo-img { height: 18px; width: auto; }
@@ -189,8 +220,9 @@ body.menu-open { overflow: hidden; }
   .header-cta { display: inline-flex; }
   .main-nav { display: block; }
   .nav-list { list-style: none; display: flex; gap: clamp(16px, 2vw, 30px); }
-  .nav-list a { text-decoration: none; font-size: 0.95rem; padding-block: 8px; border-bottom: 1px solid transparent; }
-  .nav-list a:hover { border-color: var(--stone); }
+  .nav-list a { position: relative; text-decoration: none; font-size: 0.95rem; padding-block: 8px; border-bottom: 1px solid transparent; }
+  .nav-list a:not(.btn)::after { background: var(--stone); }
+  .nav-list a:not([aria-current="page"]):hover::after { transform: scaleX(1); }
   .nav-list a[aria-current="page"] { border-color: var(--signature); }
 }
 
@@ -239,8 +271,10 @@ figcaption { margin-top: 10px; font-size: var(--step--1); color: var(--fg-soft);
 .sector-grid { display: grid; gap: 16px; }
 @media (min-width: 640px) { .sector-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .sector-grid.four { grid-template-columns: repeat(4, 1fr); } }
-.sector-card { display: grid; gap: 14px; align-content: start; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--line); text-decoration: none; min-height: 210px; transition: border-color .2s var(--ease); }
+.sector-card { display: grid; gap: 14px; align-content: start; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--line); text-decoration: none; min-height: 210px; background: var(--bg); transition: border-color var(--m-hover) var(--ease), transform var(--m-hover) var(--m-ease); }
 .sector-card:hover { border-color: var(--fg); }
+@media (hover: hover) { .sector-card:hover { transform: translateY(-3px); } .sector-card:hover .text-link::after { transform: scaleX(1); } }
+.sector-card:active { transform: translateY(-1px); border-color: var(--fg); }
 .sector-card .num { color: var(--signature); font-size: var(--step--1); font-weight: 500; }
 .sector-card h3 { font-size: var(--step-1); font-weight: 500; }
 .sector-card p { color: var(--fg-soft); }
@@ -292,8 +326,9 @@ figcaption { margin-top: 10px; font-size: var(--step--1); color: var(--fg-soft);
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; padding-block: 22px; display: flex; justify-content: space-between; gap: 24px; font-size: var(--step-1); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; font-weight: 300; font-size: 1.5em; line-height: 0.8; color: var(--signature); transition: transform .2s var(--ease); }
+.faq summary::after { content: '+'; font-weight: 300; font-size: 1.5em; line-height: 0.8; color: var(--signature); transition: transform var(--m-hover) var(--m-ease); }
 .faq details[open] summary::after { transform: rotate(45deg); }
+.faq details.is-closing summary::after { transform: none; }
 .faq .answer { padding-bottom: 24px; color: var(--fg-soft); max-width: 66ch; }
 @media (min-width: 900px) { .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; } }
 
@@ -358,12 +393,16 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (min-width: 640px) { .pic-cards { grid-template-columns: repeat(3, 1fr); } }
 .pic-card { position: relative; display: block; cursor: pointer; }
 .pic-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; z-index: 1; }
-.pic-card .card-body { display: grid; gap: 8px; padding: 8px; border: 1px solid var(--line); height: 100%; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
+.pic-card .card-body { display: grid; gap: 8px; padding: 8px; border: 1px solid var(--line); height: 100%; transition: border-color .35s var(--ease), box-shadow .35s var(--ease); }
 .pic-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint); }
 .pic-card .card-label { font-size: 0.9rem; line-height: 1.35; padding: 2px 4px 4px; }
 .pic-card input:hover + .card-body { border-color: var(--fg-soft); }
 .pic-card input:checked + .card-body { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); }
-.pic-card input:checked + .card-body::after { content: ''; position: absolute; top: 16px; inset-inline-end: 16px; width: 22px; height: 22px; border-radius: 50%; background: var(--signature); box-shadow: inset 0 0 0 6px var(--signature), inset 0 0 0 9px var(--plaster); }
+/* Check badge: a Signature dot fades and settles in, then the tick draws. */
+.pic-card .card-body::after { content: ''; position: absolute; top: 16px; inset-inline-end: 16px; width: 24px; height: 24px; border-radius: 50%; background: var(--signature); opacity: 0; transform: scale(0.7); transition: opacity .3s var(--ease), transform .35s var(--m-ease); pointer-events: none; }
+.pic-card .card-body::before { content: ''; position: absolute; z-index: 1; top: 21px; inset-inline-end: 25px; width: 6px; height: 11px; border: solid var(--plaster); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); clip-path: inset(100% 0 0 0); transition: clip-path .35s var(--m-ease) .12s; pointer-events: none; }
+.pic-card input:checked + .card-body::after { opacity: 1; transform: none; }
+.pic-card input:checked + .card-body::before { clip-path: inset(0 0 0 0); }
 .pic-card input:focus-visible + .card-body { outline: 2px solid var(--fg); outline-offset: 2px; }
 
 .upload { position: relative; display: flex; gap: 14px; align-items: center; border: 1px dashed var(--stone); padding: 12px; border-radius: var(--radius); cursor: pointer; }
@@ -393,7 +432,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .q-progress { display: grid; gap: 10px; }
 .q-progress-meta { display: flex; justify-content: space-between; gap: 12px; font-size: var(--step--1); color: var(--fg-soft); }
 .q-bar { height: 2px; background: var(--line); position: relative; overflow: hidden; }
-.q-bar span { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--signature); transition: width .3s var(--ease); }
+.q-bar span { position: absolute; inset: 0; background: var(--signature); transform: scaleX(0); transform-origin: left center; transition: transform calc(.6s * var(--motion-speed)) var(--m-ease); }
+[dir="rtl"] .q-bar span { transform-origin: right center; }
 .q-step { display: grid; gap: 28px; }
 .q-step[hidden] { display: none; }
 .q-step > h2 { font-size: var(--step-2); font-weight: 400; }
@@ -417,7 +457,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 :root[lang="ar"] .site-footer h2 { text-transform: none; letter-spacing: 0; font-size: var(--step-0); }
 .footer-links { list-style: none; display: grid; gap: 10px; }
 .footer-links a { text-decoration: none; }
-.footer-links a:hover { text-decoration: underline; }
+.footer-links a { position: relative; }
 .footer-bottom { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--inverse-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--step--1); color: var(--inverse-soft); }
 
 /* ---------- Floating WhatsApp ---------- */
@@ -428,17 +468,154 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   transition: transform .2s var(--ease);
 }
 .wa-float:hover { transform: translateY(-2px); }
+.wa-float:active { transform: scale(0.96); }
 .wa-float svg { width: 26px; height: 26px; }
 body.menu-open .wa-float { display: none; }
 .site-footer { padding-bottom: 96px; }
 
-/* ---------- Page transition ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .page-enter { animation: fade .4s var(--ease) both; }
-  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-}
 
 /* Layout refinements */
 .section-head, .aside-card { align-content: start; }
 .aside-card .text-link { justify-self: start; }
 @media (min-width: 1080px) { .logo-img { height: 24px; } :root[lang="ar"] .logo-img { height: 40px; } }
+
+/* ==========================================================================
+   Motion: slow and deliberate, like a wall being painted.
+   Driven by js/motion.js. Every "before" state is scoped to html.motion, a
+   class only that script adds, so with no JavaScript everything is visible.
+   Only transform, opacity and clip-path are animated.
+   Timings: the --m-* variables at the top of this file. Switches: js/config.js.
+   ========================================================================== */
+
+/* ---------- Page change: the new page fades in behind the panel wipe ---------- */
+html.motion .page-enter { animation: m-page-in calc(.5s * var(--motion-speed)) var(--m-ease) both; }
+@keyframes m-page-in { from { opacity: 0; } to { opacity: 1; } }
+.page-wipe { position: fixed; inset: 0; z-index: 100; display: none; background: var(--bg); border-inline-end: 1px solid var(--stone); pointer-events: none; }
+
+/* ---------- Fade up, in staggered groups ---------- */
+html.motion [data-reveal="fade"] {
+  transition: opacity var(--m-fade) var(--m-ease), transform var(--m-fade) var(--m-ease);
+  transition-delay: calc(min(var(--i, 0), 8) * var(--m-stagger));
+}
+html.motion [data-reveal="fade"]:not(.is-in) { opacity: 0; transform: translateY(var(--m-rise)); }
+
+/* ---------- Paint wipe on images (left to right; right to left in Arabic) ---------- */
+.frame-media { overflow: hidden; }
+html.motion [data-reveal="wipe"] {
+  transition: clip-path var(--m-wipe) var(--m-ease);
+  transition-delay: calc(var(--i, 0) * 180ms * var(--motion-speed));
+}
+html.motion [data-reveal="wipe"]:not(.is-in) { clip-path: inset(0 100% 0 0); }
+html.motion[dir="rtl"] [data-reveal="wipe"]:not(.is-in) { clip-path: inset(0 0 0 100%); }
+html.motion [data-reveal="wipe"].is-in { clip-path: inset(0 0 0 0); }
+html.motion.no-wipe [data-reveal="wipe"]:not(.is-in) { clip-path: none; opacity: 0; }
+html.motion.no-wipe [data-reveal="wipe"] { transition-property: opacity; }
+.frame-media img.has-parallax { transform: scale(1.14); will-change: transform; }
+
+/* ---------- Headings: line by line from a mask; hero: word by word ---------- */
+.line-mask { display: block; overflow: hidden; padding-block: 0.12em; margin-block: -0.12em; }
+.line-inner { display: block; transition: transform var(--m-text) var(--m-ease), opacity var(--m-text) var(--m-ease); transition-delay: calc(var(--l, 0) * 120ms * var(--motion-speed)); }
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.12em; margin-block: -0.12em; }
+.word-inner { display: inline-block; transition: transform var(--m-text) var(--m-ease), opacity var(--m-text) var(--m-ease); transition-delay: calc(150ms + var(--w, 0) * 90ms * var(--motion-speed)); }
+html.motion [data-split]:not(.is-in) .line-inner,
+html.motion [data-split]:not(.is-in) .word-inner { transform: translateY(105%); }
+
+/* ---------- Tape lines: dividers draw from the reading start ---------- */
+html.motion [data-draw] { position: relative; border-top-color: transparent; }
+html.motion [data-draw]::before {
+  content: ''; position: absolute; top: -1px; inset-inline: 0; height: 1px; pointer-events: none;
+  background: var(--line); transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--m-line) var(--m-ease);
+}
+html.motion[dir="rtl"] [data-draw]::before { transform-origin: right center; }
+html.motion [data-draw="strong"]::before { background: var(--line-strong); }
+html.motion [data-draw].is-in::before { transform: scaleX(1); }
+
+/* ---------- How it works: the line that joins the five steps ---------- */
+.steps-aside, .timeline-track { display: none; }
+.timeline-wrap { position: relative; }
+html.motion .timeline-track { display: block; position: absolute; inset-inline-start: 21px; width: 1px; pointer-events: none; }
+html.motion .timeline-track span { position: absolute; inset: 0; background: var(--stone); transform: scaleY(0); transform-origin: center top; }
+html.motion .timeline-step::before { display: none; }
+html.motion .timeline-num { position: relative; z-index: 1; }
+html.motion .timeline-step .timeline-num,
+html.motion .timeline-step .timeline-body { transition: opacity var(--m-fade) var(--m-ease), transform var(--m-fade) var(--m-ease); }
+html.motion .timeline-step .timeline-body { transition-delay: calc(120ms * var(--motion-speed)); }
+html.motion .timeline-step:not(.is-in) .timeline-num { opacity: 0; transform: scale(0.92); }
+html.motion .timeline-step:not(.is-in) .timeline-body { opacity: 0; transform: translateY(var(--m-rise)); }
+@media (min-width: 1080px) {
+  /* Desktop: the current step number stays in view on the left while the steps scroll. */
+  html.motion .process-steps { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 64px; }
+  html.motion .steps-aside {
+    display: grid; gap: 14px; align-content: start; position: sticky; top: calc(var(--header-h) + 48px); align-self: start;
+    padding-top: 4px; border-top: 1px solid var(--line-strong);
+  }
+  .steps-aside-num { font-size: clamp(4.5rem, 7vw, 7rem); font-weight: 300; line-height: 1; color: var(--signature); font-variant-numeric: tabular-nums; padding-top: 20px; }
+  .steps-aside-title { font-size: var(--step-1); color: var(--fg-soft); max-width: 18ch; }
+}
+
+/* ---------- Sample meaning map: each symbol lights in turn ---------- */
+html.motion .meaning-list li { transition: opacity calc(.6s * var(--motion-speed)) var(--m-ease); }
+html.motion .meaning-list li::before { transition: background-color calc(.6s * var(--motion-speed)) var(--m-ease), border-color calc(.6s * var(--motion-speed)) var(--m-ease), color calc(.6s * var(--motion-speed)) var(--m-ease); }
+html.motion .meaning-list li:not(.is-lit) { opacity: 0.4; }
+html.motion .meaning-list li.is-lit::before { background: var(--signature); border-color: var(--signature); color: var(--plaster); }
+
+/* ---------- Home marquee ---------- */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: clamp(20px, 3.4vw, 36px); }
+.marquee-track { display: flex; width: max-content; }
+.marquee-group { display: flex; flex: none; align-items: baseline; }
+.marquee-group > span { font-size: var(--step-4); font-weight: 300; line-height: 1.25; white-space: nowrap; padding-inline: clamp(16px, 2.4vw, 32px); unicode-bidi: isolate; }
+.marquee-group > span[lang="ar"] { font-family: var(--font-arabic); font-weight: 400; }
+.marquee-group > span[lang="en"] { font-family: var(--font-latin); }
+.marquee-dot { color: var(--signature); }
+html.motion:not(.no-marquee) .marquee-track { animation: m-marquee var(--m-marquee) linear infinite; }
+html.motion[dir="rtl"]:not(.no-marquee) .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes m-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Header: hides going down, returns going up ---------- */
+html.motion .site-header:not(.is-scrolled) { border-bottom-color: transparent; }
+html.motion .site-header.is-scrolled { border-bottom-color: var(--stone); }
+.site-header.is-tucked { transform: translateY(-101%); }
+
+/* ---------- Thank-you screens: a tape line drawn under the heading ---------- */
+.panel.has-tape h2::after { content: ''; display: block; width: 72px; height: 1px; margin-top: 20px; background: var(--stone); transform-origin: left center; transition: transform var(--m-line) var(--m-ease) calc(.45s * var(--motion-speed)); }
+[dir="rtl"] .panel.has-tape h2::after { transform-origin: right center; }
+html.motion .panel.has-tape:not(.is-in) h2::after { transform: scaleX(0); }
+
+/* Used when the language changes: show the page as it is, without replaying anything. */
+.no-transition, .no-transition *, .no-transition::before, .no-transition::after { transition: none !important; }
+
+/* ---------- Reduced motion: simple fades only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.motion [data-reveal]:not(.is-in) { transform: none; clip-path: none; opacity: 0; }
+  html.motion [data-reveal] { transition-property: opacity; transition-delay: 0s; }
+  html.motion [data-split]:not(.is-in) .line-inner,
+  html.motion [data-split]:not(.is-in) .word-inner { transform: none; opacity: 0; }
+  .line-inner, .word-inner { transition-property: opacity; transition-delay: 0s; }
+  html.motion [data-draw]::before { transform: none; opacity: 0; transition-property: opacity; }
+  html.motion [data-draw].is-in::before { opacity: 1; }
+  html.motion .timeline-step:not(.is-in) .timeline-num,
+  html.motion .timeline-step:not(.is-in) .timeline-body { transform: none; }
+  html.motion .timeline-track span { transform: none !important; }
+  .marquee-track { animation: none !important; }
+  .frame-media img.has-parallax { transform: none !important; }
+  .btn::before { transform: none; opacity: 0; transition-property: opacity; }
+  @media (hover: hover) { .btn:not([disabled]):hover::before { opacity: 1; } }
+  .btn:active:not([disabled]), .wa-float:hover, .wa-float:active, .sector-card:hover, .sector-card:active { transform: none !important; }
+  .text-link::after, .footer-links a::after, .nav-list a:not(.btn)::after { transform: none; opacity: 0; transition-property: opacity; }
+  .text-link:hover::after, .footer-links a:hover::after, .nav-list a:not([aria-current="page"]):hover::after, .sector-card:hover .text-link::after { opacity: 1; }
+  .site-header.is-tucked { transform: none; }
+  .q-bar span { transition: none; }
+  .pic-card .card-body::after { transform: none; }
+  .panel.has-tape h2::after { transform: none !important; }
+  .faq summary::after { transition: none; }
+}
+
+/* ---------- Print: everything visible, nothing moving ---------- */
+@media print {
+  html.motion [data-reveal], html.motion .line-inner, html.motion .word-inner,
+  html.motion .timeline-step .timeline-num, html.motion .timeline-step .timeline-body { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .site-header { transform: none !important; }
+  .marquee { display: none; }
+}

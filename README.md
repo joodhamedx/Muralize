@@ -24,6 +24,7 @@ css/styles.css        Design system. Light and dark themes from the four brand c
 js/i18n.js            Every visible string, in matching `en` and `ar` trees
 js/config.js          ← THE SETTINGS FILE: lead email, WhatsApp number, Instagram, form service
 js/app.js             Hash router, page renderers, language/theme switching, two-part project form
+js/motion.js          Scroll reveals, paint wipes, tape lines, page and step transitions (no library)
 assets/img/           Logos, process photo placeholders, picture-card placeholders
 assets/favicon.svg    Text-based favicon
 tools/                Script that regenerates the placeholder images
@@ -67,6 +68,18 @@ By default the form posts to [FormSubmit](https://formsubmit.co), which needs no
 3. Send another test and check that the answers and attachments arrive.
 
 To use another service (Formspree, Getform, Basin, your own API), set `formEndpoint`, and any key in `formExtraFields`. While `leadEmail` is still the placeholder, submissions are **not sent**. The form still walks through every screen, so you can try it.
+
+## Motion
+
+All motion is in `js/motion.js` and the "Motion" section at the end of `css/styles.css`. There's no animation library: it's CSS transitions plus IntersectionObserver. Only transform, opacity and clip-path are animated, and scrolling is never taken over.
+
+- **Turn effects on or off.** Use `motion` in `js/config.js`:
+  - `enabled: false` stops everything.
+  - Or set `pageTransitions`, `paintReveal`, `parallax`, `marquee` or `headerAutoHide` to false.
+- **Slower or faster.** Use `motion.speed` in `js/config.js`. `1.5` is slower, `0.7` is faster. Every duration is multiplied by it.
+- **Fine-tune one effect.** Edit the `--m-*` variables at the top of `css/styles.css`: fade, rise distance, stagger, wipe, text, line, hover and marquee loop.
+- **Reduced motion.** Visitors whose device asks for reduced motion get simple fades only.
+- **No JavaScript.** If JavaScript doesn't run, nothing is hidden: every "before" state needs the `motion` class, and only the script adds it.
 
 ## Placeholders to replace before launch
 

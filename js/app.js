@@ -120,6 +120,14 @@
         ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
       </section>`;
   }
+  // Slow tagline marquee (decorative; the same lines are read elsewhere on the page).
+  function marquee() {
+    const line = (lang, key) => `<span lang="${lang}">${esc(get(key, lang).replace(/[.。]$/, ''))}</span>`;
+    const seq = [line('en', 'common.tagline'), line('ar', 'common.tagline'), line('en', 'common.secondary'), line('ar', 'common.secondary')]
+      .map(x => `${x}<span class="marquee-dot">·</span>`).join('');
+    return `<div class="marquee" aria-hidden="true"><div class="marquee-track" dir="ltr"><div class="marquee-group">${seq}</div><div class="marquee-group">${seq}</div></div></div>`;
+  }
+
   function promiseBand(extra = '') {
     return `
       <section class="band" aria-labelledby="promise-label">
@@ -181,12 +189,14 @@
             <div class="process-photos">
               ${photos.map((p, i) => `
                 <figure>
-                  <div class="frame"><img src="${IMG}process/${p}.jpg" alt="${esc(t('home.processCaptions')[i])}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="1600" height="1000"></div>
+                  <div class="frame"><div class="frame-media"><img src="${IMG}process/${p}.jpg" alt="${esc(t('home.processCaptions')[i])}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="1600" height="1000"></div></div>
                   <figcaption>${esc(t('home.processCaptions')[i])}</figcaption>
                 </figure>`).join('')}
             </div>
           </div>
         </section>
+
+        ${marquee()}
 
         <section class="section hairline" aria-labelledby="steps-title">
           <div class="container">
@@ -221,6 +231,10 @@
         ${pageHead(t('process.eyebrow'), t('process.title'), t('process.intro'))}
         <section class="container" style="padding-bottom:var(--section)" aria-labelledby="steps-h">
           <h2 class="visually-hidden" id="steps-h">${tx('process.stepsTitle')}</h2>
+          <div class="process-steps">
+          <div class="steps-aside" aria-hidden="true"><span class="steps-aside-num">01</span><span class="steps-aside-title">${esc(t('steps')[0].title)}</span></div>
+          <div class="timeline-wrap">
+          <div class="timeline-track" aria-hidden="true"><span></span></div>
           <ol class="timeline">
             ${t('steps').map((s, i) => `
               <li class="timeline-step">
@@ -232,6 +246,8 @@
                 </div>
               </li>`).join('')}
           </ol>
+          </div>
+          </div>
         </section>
 
         <section class="section hairline" aria-labelledby="questions-title">
@@ -693,7 +709,8 @@
     document.querySelector('meta[property="og:title"]').setAttribute('content', title);
     updateNav();
     enhance();
-    if (opts.keepScroll) { window.scrollTo(0, prevScroll); return; }
+    if (window.MuralizeMotion) window.MuralizeMotion.apply(main, { instant: !!opts.keepScroll });
+    if (opts.keepScroll) { window.scrollTo({ top: prevScroll, behavior: 'instant' }); return; }
     window.scrollTo(0, 0);
     const h = main.querySelector('[data-focus]');
     if (h && opts.focus) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
@@ -702,8 +719,11 @@
   function onRoute() {
     Object.assign(state, parseHash());
     closeMenu();
-    render({ focus: true });
+    const M = window.MuralizeMotion;
+    if (M && booted) M.pageTransition(() => render({ focus: true }));
+    else render({ focus: true });
   }
+  let booted = false;
 
   /* ---------- Language & theme ---------- */
   function setLang(lang) {
@@ -711,8 +731,8 @@
     saveDrafts();
     state.lang = lang;
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
-    applyChrome();
-    render({ keepScroll: true });
+    const swap = () => { applyChrome(); render({ keepScroll: true }); };
+    if (window.MuralizeMotion) window.MuralizeMotion.languageTransition(swap); else swap();
   }
   function setTheme(theme) {
     state.theme = theme;
@@ -889,13 +909,21 @@
       }));
     }
     function show(i, focus) {
+      const prev = state.qStep;
       state.qStep = Math.max(0, Math.min(total - 1, i));
-      steps.forEach((s, k) => { s.hidden = k !== state.qStep; });
+      const M = window.MuralizeMotion;
+      if (M && focus && prev !== state.qStep) {
+        const from = steps[prev];
+        steps.forEach((s, k) => { if (k !== state.qStep && s !== from) s.hidden = true; });
+        M.slideStep(from, steps[state.qStep], state.qStep > prev).then(() => steps[state.qStep].querySelector('h2').focus({ preventScroll: true }));
+      } else {
+        steps.forEach((s, k) => { s.hidden = k !== state.qStep; });
+      }
       document.getElementById('q-step-label').textContent = t('questionnaire.stepOf', { n: state.qStep + 1, total });
       document.getElementById('q-step-name').textContent = t('questionnaire.steps.' + QUESTIONNAIRE[state.qStep].id);
       const bar = document.getElementById('q-bar');
       bar.setAttribute('aria-valuenow', state.qStep + 1);
-      bar.firstElementChild.style.width = `${((state.qStep + 1) / total) * 100}%`;
+      bar.firstElementChild.style.transform = `scaleX(${(state.qStep + 1) / total})`;
       const last = state.qStep === total - 1;
       btn('back').classList.toggle('is-hidden', state.qStep === 0);
       btn('next').classList.toggle('is-hidden', last);
@@ -1010,4 +1038,5 @@
   Object.assign(state, parseHash());
   applyChrome();
   render();
+  booted = true;
 })();
