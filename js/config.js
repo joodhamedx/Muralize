@@ -1,14 +1,28 @@
 /*
- * Site settings. Replace the placeholder contact details before launch.
+ * ============================================================
+ *  MURALIZE SITE SETTINGS: fill these in before launch
+ * ============================================================
+ * Every value marked PLACEHOLDER must be replaced.
  */
 window.MURALIZE_CONFIG = {
-  // International format, digits only, no "+" (wa.me format). PLACEHOLDER number.
+  // PLACEHOLDER. Where every form submission (answers and uploaded files) is emailed.
+  leadEmail: 'you@example.com',
+
+  // PLACEHOLDER. WhatsApp number in international format, digits only, no "+" or spaces.
+  // Example for a Jordanian mobile: 962791234567
   whatsappNumber: '962790000000',
-  email: 'hello@muralize.jo',
+
+  // PLACEHOLDER. Instagram handle without the "@".
   instagram: 'muralize.studio',
-  // Optional: a form backend that accepts multipart POST (Formspree, Getform, your own API).
-  // Leave empty and the form confirms on screen and offers to send the details on WhatsApp.
+
+  // How submissions reach the inbox.
+  // Leave empty to use FormSubmit (https://formsubmit.co), which needs no account or API key:
+  // the site posts to https://formsubmit.co/ajax/<leadEmail>. The FIRST submission triggers a
+  // one-time confirmation email to leadEmail. Click the link in it, then every lead arrives.
+  // To use another service instead (Formspree, Getform, Basin, your own API), put its endpoint URL here.
   formEndpoint: '',
-  // Optional: path or URL to the short reveal video (MP4). Empty shows the poster frame.
-  heroVideo: '',
+
+  // Optional extra fields sent with every submission, for services that need an API or access key.
+  // Example: { access_key: 'YOUR-KEY' }. Leave empty for FormSubmit.
+  formExtraFields: {},
 };

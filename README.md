@@ -1,6 +1,6 @@
-# Muralize | مورالايز
+# Muralize
 
-Bilingual (English / Arabic) website for **Muralize**, a brand story mural studio in Amman, Jordan, founded by Jood Hamed.
+A bilingual (English / Arabic) website for **Muralize**, a brand story mural studio in Amman.
 
 > Every wall starts with your story. · كل جدارية بتبدأ بقصتك.
 
@@ -14,18 +14,18 @@ Serve the folder with any static server:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Opening `index.html` directly also works. It deploys as-is to GitHub Pages, Netlify, Vercel or any static host.
+Then open http://localhost:8000. Opening `index.html` directly also works, but extract the whole folder first. It deploys as-is to GitHub Pages, Netlify, Vercel or any static host.
 
 ## Structure
 
 ```
-index.html            Shell: header, <main>, footer, signature SVG symbol
-css/styles.css        Design system (Plaster / Ink / Stone / Signature), mobile-first, logical properties for RTL
-js/i18n.js            Localization dictionary: every visible string, in `en` and `ar`
-js/config.js          WhatsApp number, email, Instagram, optional form endpoint and hero video
-js/app.js             Hash router, page renderers, language switching, form handling
-assets/img/           Placeholder photography (generated; see below)
-assets/favicon.svg
+index.html            Shell: header (logo, nav, language + theme toggles), <main>, footer, floating WhatsApp button
+css/styles.css        Design system. Light and dark themes from the four brand colours only. Mobile-first, RTL-ready
+js/i18n.js            Every visible string, in matching `en` and `ar` trees
+js/config.js          ← THE SETTINGS FILE: lead email, WhatsApp number, Instagram, form service
+js/app.js             Hash router, page renderers, language/theme switching, two-part project form
+assets/img/           Logos, process photo placeholders, picture-card placeholders
+assets/favicon.svg    Text-based favicon
 tools/                Script that regenerates the placeholder images
 ```
 
@@ -33,43 +33,61 @@ tools/                Script that regenerates the placeholder images
 
 | Route | Page |
 | --- | --- |
-| `#/` | Home: hero, five pillars, featured work, promise, CTA |
-| `#/work` (`#/work/sila`, `#/work/bustan`, `#/work/nada`) | Case studies |
-| `#/how-it-works` | Story First method, project types, FAQ |
-| `#/who-it-is-for` (`/cafes`, `/schools`, `/clinics`, `/workplaces`) | Sector tabs |
-| `#/about` | Jood Hamed, the gap Muralize fills, philosophy, talks and press |
-| `#/start` (`?sector=cafe\|school\|clinic\|workplace`) | Project inquiry form |
+| `#/` | Home: tagline, promise, process photos, the 5 steps, 4 sector cards |
+| `#/how-it-works` | The 5 steps, what we'll ask you, sample meaning map, what's included, promise and guarantee, safety note, FAQ |
+| `#/who-it-is-for` | Overview of the four sectors |
+| `#/who-it-is-for/cafes` · `/schools` · `/healthcare` · `/workplaces` | One page per sector, with its own headline and CTA |
+| `#/about` | About the studio: purpose, what we do, values, personality |
+| `#/start` (`?sector=cafe\|school\|clinic\|workplace`) | Project form: part 1, then the optional questionnaire |
 
-### Language
+There's no sitemap file. Routes are hash-based, so search engines index the single `index.html`.
 
-- The toggle in the header switches every string and flips `lang` and `dir` on `<html>`. Layout uses CSS logical properties, so it mirrors cleanly.
-- The choice is saved in `localStorage`. On a first visit the browser language decides. `?lang=ar` forces Arabic.
-- To edit copy, change `js/i18n.js`. Both trees share the same keys.
+### Language and theme
 
-## Before launch
+- **EN / عربي** switches every string and flips `lang` and `dir` on `<html>`. Layout uses CSS logical properties, so it mirrors cleanly.
+- **Dark / Light** switches the colour scheme. Light (the default) uses the dark logo. Dark uses the light logo. The footer always uses the light logo.
+- Both choices are saved in `localStorage`. `?lang=ar` forces Arabic.
 
-1. **Contact details:** set the real WhatsApp number, email and Instagram in `js/config.js`. The current values are placeholders.
-2. **Form delivery:** set `formEndpoint` in `js/config.js` to a service that accepts multipart POST (Formspree, Getform, or your own API). With no endpoint, the form validates, confirms on screen and offers to send the details on WhatsApp. Nothing is stored or emailed.
-3. **Case studies:** Sila Coffee, Bustan Early Years and Nada Paediatric Clinic, with their owners and testimonials, are realistic **placeholders**. Replace them in `js/i18n.js` (`cases`) with real projects and approved quotes.
-4. **Photography:** replace the files in `assets/img/` with real daylight photos, keeping the file names:
-   - `{cafe|kids|clinic}-before.jpg` and `-after.jpg`: wide shots, same angle, 16:10
-   - `{cafe|kids|clinic}-detail-1..3.jpg`: square close-ups
-   - `office-after.jpg` (workplaces sector), `studio.jpg` (About)
-5. **Reveal video:** set `heroVideo` in `js/config.js` to an MP4. Without one, the poster frame is shown.
-6. **Talks and press:** fill in `about.pressItems` in `js/i18n.js`.
+## The project form
 
-## Placeholder images
+**Part 1** (short, required fields) emails the lead as soon as it's sent. Then the visitor can continue to **Part 2**: a 7-step questionnaire with a progress bar, where every question can be skipped. It's sent as a second email with the same Lead ID, so the two can be matched.
 
-The images in `assets/img/` are procedurally painted interior renders in warm plaster and terracotta tones, so the layout looks real before photos exist. To regenerate them (needs Node and Playwright with Chromium):
+- The safety note appears when the visitor says children or patients use the space.
+- Colour codes and brand-guide upload appear when they say they have brand colours.
+- "Bold street style" is hidden for nurseries, schools, clinics and hospitals.
+- All uploads (wall photo, space photos, brand guide, inspiration images) are attached to the emails. Images and PDFs are accepted, up to 10 MB each.
+- After Part 1, the WhatsApp buttons open with a pre-filled message naming the business and sector.
 
-```bash
-node tools/render-placeholders.cjs
-```
+### Delivery
 
-## Copy rules (for anyone editing text)
+By default the form posts to [FormSubmit](https://formsubmit.co), which needs no account or API key. It emails everything to `leadEmail` in `js/config.js`.
 
-- Speak like an artist who understands business. Short sentences, simple words.
-- The client's brand comes first, the wall second.
-- No exclamation marks or hype words ("amazing", "stunning", "cute", "pretty wall").
-- Never use "decoration", "drawing", "doodle", "wallpaper", "cheap", "offer" or "discount".
-- Never show public prices per square metre. Every project gets a fixed quote after the first meeting.
+1. Set `leadEmail` and publish the site.
+2. Send one test enquiry. FormSubmit emails a one-time confirmation link to that address. Click it.
+3. Send another test and check that the answers and attachments arrive.
+
+To use another service (Formspree, Getform, Basin, your own API), set `formEndpoint`, and any key in `formExtraFields`. While `leadEmail` is still the placeholder, submissions are **not sent**. The form still walks through every screen, so you can try it.
+
+## Placeholders to replace before launch
+
+| What | Where |
+| --- | --- |
+| Lead email | `js/config.js` → `leadEmail` |
+| WhatsApp number | `js/config.js` → `whatsappNumber` |
+| Instagram handle | `js/config.js` → `instagram` |
+| Logos | `assets/img/muralize-logo.png` (dark, English), `muralize-logo-light.png` (light, English), `muralize-logo-ar.png` (dark, Arabic), `muralize-logo-ar-light.png` (light, Arabic). Transparent PNGs cut from the supplied artwork |
+| Process photos (Home) | `assets/img/process/process-sketching.jpg`, `process-swatches.jpg`, `process-tools.jpg` (16:10) |
+| Colour-mood cards | `assets/img/cards/mood-*.jpg` (7 files, 4:3) |
+| "What goes on the wall" cards | `assets/img/cards/element-*.jpg` (7 files, 4:3) |
+| Style cards | `assets/img/cards/style-*.jpg` (10 files, 4:3) |
+
+Keep the file names when you swap images. To regenerate the labelled placeholders, run `node tools/render-placeholders.cjs` (needs Node and Playwright with Chromium).
+
+## Writing rules (for anyone editing text)
+
+- Short sentences. Simple words. The client's brand and story come before the art.
+- The studio speaks as "we". No founder or personal story.
+- No "amazing", "stunning", "unique", "high quality", "affordable" or "anything you want". No exclamation marks, no emoji.
+- No prices anywhere. Say "Every project is quoted after a site visit."
+- No discounts, launch offers or free design offers. Nothing negative about wallpaper or other artists.
+- No made-up projects, mock-ups shown as real walls, or client quotes.
