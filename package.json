@@ -1,0 +1,42 @@
+{
+  "name": "muralize-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MURALIZE — official bilingual website (English / Arabic).",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender-heads.mjs",
+    "build:drafts": "VITE_PORTFOLIO_PREVIEW=true npm run build",
+    "start": "NODE_ENV=production node server/index.mjs",
+    "typecheck": "tsc -b",
+    "media": "node scripts/encode-commercial.mjs",
+    "test:api": "node --test server/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/noto-kufi-arabic": "^5.3.1",
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "busboy": "^1.6.0",
+    "nodemailer": "^10.6.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

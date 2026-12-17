@@ -1,0 +1,32 @@
+.section-head { display: grid; gap: .9rem; }
+.section-head__label { color: var(--fg-muted); display: flex; align-items: center; gap: .75rem; }
+.section-head__label::before { content: ''; width: 1.75rem; height: 1.5px; background: currentColor; }
+.section-head__title { display: grid; gap: .35rem; font-weight: inherit; }
+.section-head__lead { color: var(--fg); }
+.section-head__display.accent { color: var(--accent-text); }
+:lang(ar) .section-head__title { gap: .1rem; }
+
+.closing { padding-block: clamp(4.5rem, 9vw, 8rem); overflow: hidden; }
+.closing__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+.closing__copy { display: grid; gap: 1.5rem; max-width: 52rem; }
+.closing h2 { display: grid; gap: .5rem; font-weight: inherit; }
+.closing__lead { color: var(--paper); }
+.closing .display { color: var(--paper); }
+.closing__body { color: rgba(246, 243, 236, .86); }
+.closing__direct { background-color: transparent; border: 0; color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; }
+.closing__direct:hover { color: var(--blue); }
+.closing__contact { padding-top: .5rem; --fg-faint: rgba(246,243,236,.7); --fg-muted: rgba(246,243,236,.85); --rule: rgba(246,243,236,.3); }
+.closing__contact a { color: var(--paper); }
+.closing__mix { width: clamp(150px, 19vw, 270px); margin-bottom: -1.5rem; --mix-shadow: rgba(0, 0, 0, .18); }
+@media (max-width: 720px) {
+  .closing__inner { grid-template-columns: 1fr; }
+  .closing__mix { justify-self: end; width: 150px; margin-top: -1rem; }
+}
+
+.page-head { padding-top: clamp(1rem, 2vw, 2rem); padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.page-head .running-head { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.page-head__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 2rem 4rem; align-items: end; }
+.page-head__aside { display: grid; gap: 1.25rem; padding-bottom: .5rem; }
+.page-head .display--xl { font-size: clamp(3rem, 1.2rem + 6.6vw, 8.4rem); }
+:lang(ar) .page-head .display--xl { font-size: clamp(2.4rem, 1rem + 5vw, 6.4rem); }
+@media (max-width: 900px) { .page-head__grid { grid-template-columns: 1fr; } }

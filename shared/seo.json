@@ -1,0 +1,35 @@
+{
+  "routes": {
+    "home": { "path": "" },
+    "work": { "path": "work" },
+    "sectors": { "path": "who-we-create-for" },
+    "process": { "path": "process" },
+    "about": { "path": "about" },
+    "start": { "path": "start-a-project" },
+    "privacy": { "path": "privacy" }
+  },
+  "en": {
+    "siteName": "MURALIZE",
+    "home": { "title": "MURALIZE | Custom murals for businesses in Amman, Jordan", "description": "MURALIZE is a mural studio in Amman, Jordan. We turn the story, values and identity of your business into custom murals for restaurants, cafés, nurseries, schools, clinics and workplaces." },
+    "work": { "title": "Portfolio | MURALIZE mural studio, Amman", "description": "Four spaces. Four stories. The MURALIZE portfolio of custom commercial murals in Amman, Jordan." },
+    "sectors": { "title": "Who we create for | MURALIZE murals in Amman", "description": "Custom murals for restaurants and cafés, nurseries and schools, clinics and healthcare spaces, and workplaces in Amman, Jordan." },
+    "process": { "title": "Our process | MURALIZE mural studio, Amman", "description": "From your story to your wall: how MURALIZE develops, previews and paints custom murals for businesses in Amman, Jordan, plus answers to common questions." },
+    "about": { "title": "About | MURALIZE mural studio, Amman, Jordan", "description": "MURALIZE is a mural studio in Amman, Jordan, creating meaningful artwork for commercial spaces. Story first. Wall second." },
+    "start": { "title": "Start a project | MURALIZE", "description": "Tell us about your business and your space. A short questionnaire to begin a conversation about a custom mural in Amman, Jordan." },
+    "privacy": { "title": "Privacy notice | MURALIZE", "description": "How MURALIZE handles the information you share through this website." },
+    "notFound": { "title": "Page not found | MURALIZE", "description": "This wall is still blank." },
+    "project": { "title": "{title} | MURALIZE portfolio", "description": "{summary}" }
+  },
+  "ar": {
+    "siteName": "ميورالايز",
+    "home": { "title": "ميورالايز | جداريات مخصّصة للأعمال في عمّان، الأردن", "description": "ميورالايز استوديو جداريات في عمّان، الأردن. نحوّل قصة عملك وقيمه وهويته إلى جداريات مخصّصة للمطاعم والمقاهي والحضانات والمدارس والعيادات وبيئات العمل." },
+    "work": { "title": "أعمالنا | ميورالايز، استوديو جداريات في عمّان", "description": "أربع مساحات. أربع قصص. أعمال ميورالايز من الجداريات التجارية المخصّصة في عمّان، الأردن." },
+    "sectors": { "title": "لمن نصمّم | جداريات ميورالايز في عمّان", "description": "جداريات مخصّصة للمطاعم والمقاهي، والحضانات والمدارس، والعيادات، وبيئات العمل في عمّان، الأردن." },
+    "process": { "title": "طريقة عملنا | ميورالايز، استوديو جداريات في عمّان", "description": "من قصتك إلى جدارك: كيف تطوّر ميورالايز الجداريات المخصّصة وتعرضها عليك قبل رسمها، مع إجابات عن الأسئلة الشائعة." },
+    "about": { "title": "من نحن | ميورالايز، استوديو جداريات في عمّان، الأردن", "description": "ميورالايز استوديو جداريات في عمّان، الأردن، يصنع أعمالاً فنية ذات معنى للمساحات التجارية. القصة أولاً، ثم الجدار." },
+    "start": { "title": "ابدأ مشروعك | ميورالايز", "description": "احكِ لنا عن عملك ومساحتك. استبيان قصير لبدء حديث حول جدارية مخصّصة في عمّان، الأردن." },
+    "privacy": { "title": "إشعار الخصوصية | ميورالايز", "description": "كيف تتعامل ميورالايز مع المعلومات التي تشاركها عبر هذا الموقع." },
+    "notFound": { "title": "الصفحة غير موجودة | ميورالايز", "description": "هذا الجدار ما زال فارغاً." },
+    "project": { "title": "{title} | أعمال ميورالايز", "description": "{summary}" }
+  }
+}

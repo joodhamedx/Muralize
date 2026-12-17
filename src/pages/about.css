@@ -1,0 +1,26 @@
+.about-story { border-top: var(--hair) solid var(--rule); }
+.about-story__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.about-story__first { margin: 0; }
+.about-story__rest { display: grid; gap: 1.25rem; }
+.about-purpose { position: relative; overflow: hidden; }
+.about-purpose__quote { margin: 1.5rem 0 0; position: relative; max-width: 62rem; }
+.about-purpose__quote p { margin: 0; color: var(--ink); }
+.about-purpose__spark { position: absolute; width: clamp(2rem, 4vw, 3.5rem); height: auto; inset-inline-end: -1rem; top: -2.5rem; color: var(--paper); }
+.values { list-style: none; margin: clamp(2rem, 5vw, 4rem) 0 0; padding: 0; border-top: var(--hair) solid var(--rule-strong-c); }
+.value { display: grid; grid-template-columns: 4rem minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem; align-items: baseline; padding-block: clamp(1.25rem, 2.5vw, 2rem); border-bottom: var(--hair) solid var(--rule); }
+.value__num { color: var(--accent-text); font-size: 1.6rem; }
+.value__name { margin: 0; transition: color var(--dur-2), transform var(--dur-3) var(--ease-out); }
+.value:hover .value__name { color: var(--accent-text); transform: translateX(.4rem); }
+[dir='rtl'] .value:hover .value__name { transform: translateX(-.4rem); }
+.value__body { margin: 0; color: var(--fg-muted); max-width: 26rem; }
+.about-mix__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.about-mix__stage { display: grid; justify-items: center; gap: 1rem; }
+.about-mix__btn { all: unset; cursor: pointer; width: min(320px, 70%); display: block; }
+.about-mix__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 8px; }
+.about-mix__hint { color: var(--blue); opacity: .85; }
+@media (max-width: 900px) {
+  .about-story__grid, .about-mix__grid { grid-template-columns: 1fr; }
+  .value { grid-template-columns: 3rem 1fr; }
+  .value__body { grid-column: 2; }
+  .value__name { font-size: clamp(1.8rem, 8.5vw, 3rem); }
+}
