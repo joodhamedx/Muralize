@@ -1,0 +1,76 @@
+/* Shared foundation for the three homepage concepts: fonts, Mix, switcher.
+   Everything else (layout, type system, colour use) belongs to each concept. */
+
+@font-face { font-family: 'Bricolage'; src: url('fonts/bricolage-grotesque-wdth.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/instrument-serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('fonts/instrument-sans-wdth.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('fonts/instrument-sans-wdth-italic.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #F6F3EC; --blue: #8FB0E0; --velvet: #8E2C3A; --ink: #1C2033;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- Mix ---------- */
+.mix { overflow: visible; width: 100%; height: auto; }
+.mix * { transform-box: view-box; }
+.mix__shadow { fill: rgba(28, 32, 51, .16); }
+.mix--no-shadow .mix__shadow { display: none; }
+.mix__lid { transform-origin: 120px 120px; transition: transform .7s var(--ease); }
+.mix--lid-closed .mix__lid { transform: translate(0, 3px); }
+.mix--lid-peek .mix__lid { transform: translate(-6px, -78px) rotate(-8deg); }
+.mix--lid-open .mix__lid { transform: translate(-14px, -104px) rotate(-15deg); }
+.mix__eyes { transition: transform .6s var(--ease); }
+.mix--hidden-eyes .mix__eyes { transform: translateY(46px); }
+.mix__pupil { transition: transform .25s var(--ease); }
+.mix__eye { transform-box: fill-box; transform-origin: 50% 50%; }
+.mix__arm { transform-origin: 199px 178px; transform: scale(0) rotate(30deg); opacity: 0; transition: transform .6s var(--ease), opacity .2s; }
+.mix--arm-raise .mix__arm, .mix--arm-wave .mix__arm { transform: none; opacity: 1; }
+.mix__wand { transform-origin: 228px 106px; }
+.mix__glow { transform-box: fill-box; transform-origin: center; opacity: .85; }
+.mix__tip { transform-box: fill-box; transform-origin: center; }
+.mix__burst path { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mix__hop { transform-origin: 120px 260px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mix--alive .mix__float { animation: mix-float 4.6s ease-in-out infinite alternate; }
+  .mix--alive .mix__eye { animation: mix-blink 5.2s infinite; }
+  .mix--alive .mix__eye + .mix__eye { animation-delay: .04s; }
+  .mix--alive.mix--lid-peek .mix__lid { animation: mix-lid 3.4s ease-in-out infinite alternate; }
+  .mix--arm-wave .mix__arm { animation: mix-wave 1.4s ease-in-out infinite alternate; }
+  .mix--arm-raise .mix__glow, .mix--arm-wave .mix__glow { animation: mix-glow 1.8s ease-in-out infinite alternate; }
+  .mix--arm-raise .mix__tip, .mix--arm-wave .mix__tip { animation: mix-twinkle 2.2s ease-in-out infinite; }
+  .mix__burst.is-on path { animation: mix-spark .95s var(--ease) both; animation-delay: var(--sd); }
+  .mix--hop .mix__hop { animation: mix-hop .55s var(--ease); }
+}
+@keyframes mix-float { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes mix-lid { from { transform: translate(-6px, -78px) rotate(-8deg); } to { transform: translate(-6px, -84px) rotate(-6deg); } }
+@keyframes mix-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+@keyframes mix-wave { from { transform: rotate(-4deg); } to { transform: rotate(9deg); } }
+@keyframes mix-glow { from { opacity: .55; transform: scale(.82); } to { opacity: 1; transform: scale(1.12); } }
+@keyframes mix-twinkle { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(45deg) scale(.7); } }
+@keyframes mix-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.2); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(var(--ss)) rotate(90deg); } }
+@keyframes mix-hop { 0% { transform: none; } 30% { transform: translateY(6px) scale(1.04, .94); } 60% { transform: translateY(-14px) scale(.97, 1.04); } 100% { transform: none; } }
+
+/* ---------- Concept switcher (review tool, not part of the designs) ---------- */
+.cx-switch {
+  position: fixed; z-index: 9999; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 4px;
+  background: rgba(20, 22, 36, .92); color: #F6F3EC; backdrop-filter: blur(8px);
+  font: 500 12px/1 'Instrument Sans', system-ui, sans-serif; letter-spacing: .04em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.cx-switch span { padding: 0 10px 0 8px; opacity: .6; text-transform: uppercase; font-size: 10.5px; letter-spacing: .14em; }
+.cx-switch a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; text-decoration: none; color: inherit; opacity: .75; }
+.cx-switch a:hover { opacity: 1; background: rgba(255, 255, 255, .08); }
+.cx-switch a[aria-current] { background: #F6F3EC; color: #1C2033; opacity: 1; }
+.cx-switch b { font-weight: 700; }
+@media (max-width: 640px) { .cx-switch em { display: none; } .cx-switch span { display: none; } }
+@media print { .cx-switch { display: none; } }
