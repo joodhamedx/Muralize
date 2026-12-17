@@ -1,0 +1,54 @@
+.mix { overflow: visible; display: block; }
+.mix--interactive { cursor: pointer; }
+.mix * { transform-box: view-box; }
+.mix__shadow { fill: var(--mix-shadow, rgba(28, 32, 51, .16)); }
+
+/* Lid */
+.mix__lid { transform-origin: 120px 120px; transition: transform .7s var(--ease-out); }
+.mix--lid-closed .mix__lid { transform: translate(0, 3px); }
+.mix--lid-peek .mix__lid { transform: translate(-6px, -78px) rotate(-8deg); }
+.mix--lid-open .mix__lid { transform: translate(-14px, -104px) rotate(-15deg); }
+
+/* Eyes */
+.mix__eyes { transition: transform .6s var(--ease-out); }
+.mix--hidden-eyes .mix__eyes { transform: translateY(46px); }
+.mix__pupil { transition: transform .22s var(--ease-out); }
+.mix__eye { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* Arm and wand */
+.mix__arm { transform-origin: 199px 178px; transform: scale(0) rotate(30deg); opacity: 0; transition: transform .6s var(--ease-out), opacity .2s; }
+.mix--arm-raise .mix__arm, .mix--arm-wave .mix__arm, .mix--arm-point .mix__arm { transform: none; opacity: 1; }
+.mix--arm-point .mix__arm { transform: rotate(18deg); }
+.mix__wand { transform-origin: 228px 106px; }
+.mix__glow { opacity: .85; transform-origin: 0 0; transform-box: fill-box; }
+.mix__tip-star { transform-box: fill-box; transform-origin: center; }
+.mix__burst path { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mix--alive .mix__float { animation: mix-float 4.6s ease-in-out infinite alternate; }
+  .mix--alive.mix--lid-peek .mix__lid { animation: mix-lid-hover 3.4s ease-in-out infinite alternate; }
+  .mix--alive .mix__eye { animation: mix-blink 5.2s infinite; }
+  .mix--alive .mix__eye + .mix__eye { animation-delay: .04s; }
+  .mix--arm-wave .mix__arm { animation: mix-wave 1.6s var(--ease-in-out) infinite alternate; }
+  .mix--arm-raise .mix__glow, .mix--arm-wave .mix__glow, .mix--arm-point .mix__glow { animation: mix-glow 1.8s ease-in-out infinite alternate; }
+  .mix--arm-raise .mix__tip-star, .mix--arm-wave .mix__tip-star, .mix--arm-point .mix__tip-star { animation: mix-twinkle 2.2s ease-in-out infinite; }
+  .mix__burst.is-on path {
+    animation: mix-spark .95s var(--ease-out) both;
+    animation-delay: var(--sd);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mix__burst.is-on path { opacity: 1; transform: translate(var(--sx), var(--sy)) scale(var(--ss)); }
+}
+
+@keyframes mix-float { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes mix-lid-hover { from { transform: translate(-6px, -78px) rotate(-8deg); } to { transform: translate(-6px, -84px) rotate(-6deg); } }
+@keyframes mix-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+@keyframes mix-wave { from { transform: rotate(-4deg); } to { transform: rotate(9deg); } }
+@keyframes mix-glow { from { opacity: .55; transform: scale(.82); } to { opacity: 1; transform: scale(1.12); } }
+@keyframes mix-twinkle { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(45deg) scale(.7); } }
+@keyframes mix-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(var(--ss)) rotate(90deg); }
+}

@@ -1,0 +1,162 @@
+/* ==========================================================================
+   MURALIZE design tokens
+   Brand palette: Paper / Powder Blue / Velvet (+ Ink and Mix's tin greys).
+   Everything theme-dependent is expressed through the semantic tokens below,
+   so components never reference raw brand colours for text or surfaces.
+   ========================================================================== */
+
+:root {
+  /* Brand palette (fixed) */
+  --paper: #F6F3EC;
+  --paper-2: #EFEADF;
+  --paper-3: #E4DDCE;
+  --blue: #8FB0E0;
+  --blue-deep: #7396CC;
+  --velvet: #8E2C3A;
+  --velvet-deep: #74212D;
+  --ink: #1C2033;
+  --ink-deep: #13162A;
+  --ink-raised: #242944;
+
+  /* Mix's tin greys, taken from the approved artwork */
+  --tin-1: #CDD2DA;
+  --tin-2: #B9BEC8;
+  --tin-3: #AEB6BF;
+
+  /* Type families */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Display settings: Bricolage at its condensed width, as in the commercial */
+  --display-stretch: 75%;
+  --display-weight: 800;
+  --display-leading: 0.86;
+  --display-tracking: -0.006em;
+  --display-case: uppercase;
+
+  /* Type scale */
+  --fs-display-xl: clamp(3.4rem, 1.2rem + 8.4vw, 10rem);
+  --fs-display-l: clamp(2.8rem, 1.4rem + 5.2vw, 7rem);
+  --fs-display-m: clamp(2.15rem, 1.3rem + 3vw, 4.4rem);
+  --fs-display-s: clamp(1.7rem, 1.25rem + 1.6vw, 2.6rem);
+  --fs-serif-l: clamp(1.75rem, 1.2rem + 1.9vw, 3.1rem);
+  --fs-serif-m: clamp(1.4rem, 1.1rem + 1vw, 2.05rem);
+  --fs-serif-s: clamp(1.2rem, 1.05rem + .5vw, 1.5rem);
+  --fs-body-l: clamp(1.06rem, 1rem + .3vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: .9375rem;
+  --fs-label: .72rem;
+  --body-leading: 1.6;
+  --serif-leading: 1.08;
+  --label-tracking: .16em;
+
+  /* Space */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
+  --gutter: clamp(1.25rem, .6rem + 2.6vw, 3rem);
+  --section: clamp(4.5rem, 2.5rem + 7vw, 9.5rem);
+  --max: 1440px;
+  --measure: 34rem;
+  --header-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-1: 160ms; --dur-2: 320ms; --dur-3: 640ms; --dur-4: 1100ms;
+
+  /* Lines */
+  --hair: 1px;
+  --rule-strong: 2px;
+}
+
+/* Arabic: Noto Kufi Arabic (the wordmark face), Amiri (the tagline face) and
+   IBM Plex Sans Arabic for reading. Display type is not uppercased and needs
+   more generous leading for ascenders, dots and marks. */
+:root:lang(ar) {
+  --font-display: 'Noto Kufi Arabic Variable', 'Bricolage Grotesque Variable', sans-serif;
+  --font-serif: 'Amiri', 'Instrument Serif', serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Instrument Sans Variable', system-ui, sans-serif;
+  --display-stretch: 100%;
+  --display-weight: 800;
+  --display-leading: 1.22;
+  --display-tracking: 0;
+  --display-case: none;
+  --fs-display-xl: clamp(2.6rem, 1rem + 6.2vw, 7.4rem);
+  --fs-display-l: clamp(2.2rem, 1.1rem + 4vw, 5.3rem);
+  --fs-display-m: clamp(1.75rem, 1.1rem + 2.3vw, 3.4rem);
+  --fs-display-s: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
+  --fs-serif-l: clamp(1.6rem, 1.1rem + 1.7vw, 2.8rem);
+  --fs-serif-m: clamp(1.3rem, 1.05rem + .9vw, 1.9rem);
+  --fs-serif-s: clamp(1.15rem, 1rem + .45vw, 1.4rem);
+  --body-leading: 1.85;
+  --serif-leading: 1.45;
+  --label-tracking: 0;
+  --fs-label: .8rem;
+}
+
+/* ---------- Light theme: Paper world ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--paper);
+  --bg-alt: var(--paper-2);
+  --bg-sunk: var(--paper-3);
+  --surface: #FBF9F4;
+  --fg: var(--ink);
+  --fg-muted: #4C5166;
+  --fg-faint: #6E7285;
+  --rule: rgba(28, 32, 51, .16);
+  --rule-strong-c: rgba(28, 32, 51, .8);
+  --accent-text: var(--velvet);
+  --accent-fill: var(--velvet);
+  --accent-on-fill: var(--paper);
+  --signature: var(--blue);
+  --on-signature: var(--ink);
+  --signature-accent: var(--velvet);
+  --band-ink: var(--ink);
+  --band-ink-fg: var(--paper);
+  --focus: var(--velvet);
+  --selection: rgba(143, 176, 224, .45);
+  --tile-bg: #FBF9F4;
+  --tile-selected: #F1E2E2;
+  --shadow-soft: 0 1px 0 rgba(28, 32, 51, .06), 0 18px 40px -22px rgba(28, 32, 51, .28);
+  --art-wall: #F6F3EC;
+  --art-floor: #E4DDCE;
+  --art-ink: #1C2033;
+  --art-line: #1C2033;
+}
+
+/* ---------- Dark theme: the studio after hours ----------
+   Deep ink surfaces, Paper text, Powder Blue as the signature light,
+   Velvet kept for fills where Paper text sits on it. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--ink-deep);
+  --bg-alt: #181B31;
+  --bg-sunk: #0F1123;
+  --surface: var(--ink);
+  --fg: var(--paper);
+  --fg-muted: #BFC1CC;
+  --fg-faint: #9094A6;
+  --rule: rgba(246, 243, 236, .14);
+  --rule-strong-c: rgba(246, 243, 236, .75);
+  --accent-text: var(--blue);
+  --accent-fill: var(--velvet);
+  --accent-on-fill: var(--paper);
+  --signature: var(--blue);
+  --on-signature: var(--ink);
+  --signature-accent: var(--velvet);
+  --band-ink: #0B0D1C;
+  --band-ink-fg: var(--paper);
+  --focus: var(--blue);
+  --selection: rgba(143, 176, 224, .35);
+  --tile-bg: #1A1D33;
+  --tile-selected: #2A2140;
+  --shadow-soft: 0 1px 0 rgba(0, 0, 0, .3), 0 22px 44px -24px rgba(0, 0, 0, .7);
+  /* Illustrations keep their artwork colours; only the room around them dims */
+  --art-wall: #E9E4D8;
+  --art-floor: #CFC7B6;
+  --art-ink: #1C2033;
+  --art-line: #1C2033;
+}

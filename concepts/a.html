@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept A · Bold editorial · MURALIZE</title>
+<link rel="icon" href="../public/brand/favicon-32.png" />
+<link rel="stylesheet" href="assets/base.css" />
+<style>
+/* ======================================================================
+   CONCEPT A — BOLD EDITORIAL
+   A broadsheet for walls. Condensed caps carry the voice of the studio,
+   Instrument Serif italic is the human aside, Powder Blue is the marker pen.
+   Asymmetric 12-column grid; rules, folios and figure captions do the work
+   that decoration usually does.
+   ====================================================================== */
+:root {
+  --m: clamp(18px, 2.8vw, 44px);
+  --g: clamp(12px, 1.6vw, 24px);
+  --disp: 'Bricolage', 'Arial Narrow', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+}
+html, body { overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+::selection { background: var(--blue); color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding-inline: var(--m); }
+.caps { font: 600 11px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.show-s { display: none; }
+@media (max-width: 639px) { .hide-s { display: none; } .show-s { display: inline; } }
+.rule { border: 0; border-top: 1px solid var(--ink); margin: 0; }
+
+/* ---------- Masthead ---------- */
+.mast { position: sticky; top: 0; z-index: 50; background: var(--paper); }
+.mast__line { display: flex; justify-content: space-between; gap: 2rem; padding: 10px var(--m) 9px; border-bottom: 1px solid var(--ink); }
+.mast__line a { text-decoration: none; }
+.mast__line .lang a + a::before { content: '/'; margin: 0 .6em; opacity: .4; }
+.mast__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2rem; padding: 14px var(--m); border-bottom: 3px solid var(--ink); transition: padding .35s var(--ease); }
+.mast.is-small .mast__row { padding-block: 8px; }
+.mast__name { display: flex; align-items: center; gap: 10px; font: 800 28px/1 var(--disp); font-stretch: 75%; letter-spacing: .01em; text-decoration: none; color: var(--velvet); transition: font-size .35s var(--ease); }
+.mast.is-small .mast__name { font-size: 22px; }
+.mast__name .glyph { width: 26px; }
+.mast__index { display: flex; justify-content: center; gap: clamp(1rem, 2.4vw, 2.6rem); }
+.mast__index a { font: 500 15px/1 var(--sans); text-decoration: none; position: relative; }
+.mast__index a sup { font: 400 12px/1 var(--serif); margin-right: 4px; color: var(--velvet); vertical-align: 4px; }
+.mast__index a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--velvet); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.mast__index a:hover::after { transform: scaleX(1); }
+.cta { display: inline-flex; align-items: center; gap: .6em; padding: 12px 18px 12px 20px; background: var(--ink); color: var(--paper); font: 600 15px/1 var(--sans); text-decoration: none; transition: background .3s; }
+.cta:hover, .cta:focus-visible { background: var(--velvet); }
+.cta svg { width: 14px; transition: transform .3s var(--ease); }
+.cta:hover svg { transform: translate(2px, -2px); }
+
+/* ---------- Cover ---------- */
+.cover { padding-top: clamp(18px, 2.4vw, 34px); padding-bottom: clamp(36px, 4vw, 60px); row-gap: 0; }
+.headline {
+  grid-column: 1 / -1; margin: 0; font-family: var(--disp); font-weight: 800; font-stretch: 75%;
+  font-size: 12.55vw; line-height: .8; letter-spacing: -.012em; color: var(--velvet); white-space: nowrap;
+  user-select: none; cursor: default;
+}
+.headline > span { display: inline-block; transform-origin: left; transition: transform .35s var(--ease); }
+.headline .ln { display: inline; }
+.headline .l { display: inline-block; font-stretch: var(--w, 75%); transition: font-stretch .5s var(--ease); }
+.headline .sp { display: inline-block; width: .18em; }
+.cover__left { grid-column: 1 / span 4; padding-top: clamp(16px, 2vw, 28px); display: flex; flex-direction: column; }
+.ignore { margin: 0; font: italic 400 clamp(46px, 5.6vw, 92px)/.9 var(--serif); letter-spacing: -.01em; }
+.ignore .stop { display: inline-block; width: .5em; vertical-align: -.06em; margin-left: .04em; }
+.lede { margin: 26px 0 0; max-width: 25em; font-size: 17px; }
+.lede b { font-weight: 600; }
+.cover__actions { display: flex; align-items: center; gap: 22px; margin-top: 26px; flex-wrap: wrap; }
+.textlink { font-weight: 600; text-decoration: none; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 1.5px no-repeat; padding-bottom: 3px; transition: background-size .35s var(--ease); }
+.textlink:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+.cover__foot { margin-top: auto; padding-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: baseline; }
+.cover__foot .caps { color: var(--velvet); }
+.cover__foot p { margin: 0; font: italic 18px/1.3 var(--serif); }
+
+.film { grid-column: 5 / -1; margin: clamp(16px, 2vw, 28px) 0 0; }
+.film__frame { position: relative; aspect-ratio: 16 / 9; background: #0f1120; overflow: hidden; cursor: pointer; }
+.film__frame video { width: 100%; height: 100%; object-fit: contain; }
+.film__frame::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(28, 32, 51, .2); pointer-events: none; }
+.film__cap { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding-top: 12px; }
+.film__cap .fig { font: italic 17px/1.2 var(--serif); }
+.film__cap .fig b { font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--velvet); margin-right: 10px; font-style: normal; }
+.bar { position: relative; height: 18px; cursor: pointer; }
+.bar::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 1px; background: rgba(28, 32, 51, .3); }
+.bar i { position: absolute; left: 0; top: 7px; height: 3px; width: 100%; background: var(--velvet); transform-origin: left; transform: scaleX(0); }
+.ctrls { display: flex; gap: 4px; }
+.ctrls button { border: 0; background: none; padding: 6px 8px; font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.ctrls button:hover { color: var(--velvet); }
+.ctrls .time { font: 400 15px/1 var(--serif); padding: 6px 4px 6px 10px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Section folio ---------- */
+.folio { display: flex; justify-content: space-between; align-items: baseline; padding: 12px var(--m) 0; border-top: 1px solid var(--ink); }
+.folio .caps:first-child { color: var(--velvet); }
+.folio .pg { font: italic 16px/1 var(--serif); }
+
+/* ---------- Manifesto ---------- */
+.manifesto { padding-top: clamp(30px, 5vw, 70px); padding-bottom: clamp(44px, 5vw, 80px); row-gap: 40px; }
+.rank { grid-column: 1 / -1; margin: 0; position: relative; }
+.rank__story { display: block; font: 800 25vw/.76 var(--disp); font-stretch: 75%; letter-spacing: -.02em; color: var(--ink); margin-left: -.04em; }
+.rank__story sup, .rank__wall sup { font: italic 400 clamp(18px, 2vw, 30px)/1 var(--serif); letter-spacing: 0; color: var(--velvet); vertical-align: top; position: relative; top: .5em; margin-left: .25em; }
+.rank__wall { position: absolute; right: 0; bottom: .02em; font: italic 400 11.5vw/.8 var(--serif); color: var(--velvet); }
+.rank__wall sup { color: var(--ink); }
+.js .rank__wall { transform: translateX(14%); opacity: 0; transition: transform 1.1s var(--ease) .15s, opacity .8s .15s; }
+.js .rank.is-in .rank__wall { transform: none; opacity: 1; }
+.mf__body { grid-column: 4 / span 6; columns: 2; column-gap: var(--g); font-size: 16.5px; text-align: justify; hyphens: auto; }
+.mf__body p { margin: 0 0 1em; }
+.mf__body p:first-child::first-letter { float: left; font: 800 5.4em/.78 var(--disp); font-stretch: 75%; color: var(--velvet); margin: .06em .08em 0 0; }
+.mark { background: linear-gradient(var(--blue), var(--blue)) 0 62% / 0 58% no-repeat; transition: background-size 1.2s var(--ease) .3s; padding: 0 .1em; }
+.is-in .mark, .mark.is-in { background-size: 100% 58%; }
+.values { grid-column: 10 / -1; list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.values li { display: grid; grid-template-columns: 2.2em 1fr; padding: 11px 0 12px; border-bottom: 1px solid rgba(28, 32, 51, .25); }
+.values .rn { font: italic 18px/1.3 var(--serif); color: var(--velvet); }
+.values b { display: block; font: 700 15px/1.3 var(--sans); }
+.values span { font-size: 14px; color: #4C5166; }
+.values .head { display: block; grid-column: 1 / -1; padding: 0 0 4px; border: 0; }
+.pull { grid-column: 1 / span 3; grid-row: 2; margin: 0; align-self: start; font: italic 400 clamp(22px, 2.1vw, 32px)/1.15 var(--serif); border-top: 3px solid var(--velvet); padding-top: 14px; }
+.pull cite { display: block; margin-top: 14px; font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; font-style: normal; color: var(--velvet); }
+
+/* ---------- Spaces index ---------- */
+.spaces { padding-bottom: clamp(30px, 4vw, 60px); }
+.spaces__head { padding-top: clamp(30px, 5vw, 64px); padding-bottom: clamp(26px, 3.5vw, 48px); align-items: end; }
+.spaces__head h2 { grid-column: 1 / span 7; margin: 0; font: 400 clamp(40px, 5.2vw, 84px)/.95 var(--serif); letter-spacing: -.015em; }
+.spaces__head h2 em { color: var(--velvet); }
+.spaces__head p { grid-column: 9 / -1; margin: 0; font-size: 16.5px; }
+.idx { list-style: none; margin: 0; padding: 0 var(--m); }
+.row { border-top: 1px solid var(--ink); }
+.row:last-child { border-bottom: 3px solid var(--ink); }
+.row__btn { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 3.4rem auto minmax(0, 1fr) 2rem; gap: var(--g); align-items: baseline; padding: 14px 0 12px; position: relative; }
+.row__btn:focus-visible { outline: 2px solid var(--velvet); outline-offset: 2px; }
+.row__n { font: italic 22px/1 var(--serif); color: var(--velvet); }
+.row__name { font: 800 clamp(40px, 6vw, 100px)/.86 var(--disp); font-stretch: 75%; letter-spacing: -.01em; transition: transform .5s var(--ease), color .3s; white-space: nowrap; }
+.row__hl { font: italic 400 clamp(18px, 1.6vw, 24px)/1.15 var(--serif); justify-self: end; text-align: right; max-width: 12em; opacity: .55; transition: opacity .3s; }
+.row__pm { justify-self: end; width: 18px; height: 18px; position: relative; align-self: center; }
+.row__pm::before, .row__pm::after { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: currentColor; transition: transform .4s var(--ease); }
+.row__pm::after { transform: rotate(90deg); }
+.row.is-open .row__pm::after { transform: rotate(0); }
+.row__btn:hover .row__name, .row.is-open .row__name { transform: translateX(.18em); color: var(--velvet); }
+.row__btn:hover .row__hl, .row.is-open .row__hl { opacity: 1; }
+.row__btn::before { content: ''; position: absolute; left: 3.4rem; bottom: 12px; height: .26em; width: 0; background: var(--blue); z-index: -1; transition: width .6s var(--ease); font-size: clamp(44px, 6.6vw, 112px); }
+.row__btn:hover::before { width: 40%; }
+.row__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.row.is-open .row__body { grid-template-rows: 1fr; }
+.row__inner { overflow: hidden; }
+.row__cols { display: grid; grid-template-columns: 3.4rem minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: var(--g); padding: 6px 0 30px; }
+.row__cols p { margin: 0; grid-column: 2; font-size: 17px; }
+.row__cols ul { margin: 0; padding: 0; list-style: none; font: italic 19px/1.35 var(--serif); }
+.row__cols ul li { padding: 4px 0; border-bottom: 1px solid rgba(28, 32, 51, .18); }
+.row__cols .caps { display: block; margin-bottom: 8px; color: var(--velvet); font-style: normal; }
+.row__cols .go { align-self: end; justify-self: end; }
+
+/* ---------- Colophon / close ---------- */
+.close { padding-top: clamp(50px, 6vw, 90px); padding-bottom: 110px; align-items: end; }
+.close__q { grid-column: 1 / span 8; margin: 0; font: 800 clamp(56px, 8.6vw, 150px)/.82 var(--disp); font-stretch: 75%; letter-spacing: -.015em; color: var(--ink); }
+.close__q em { font: italic 400 .9em/1 var(--serif); color: var(--velvet); letter-spacing: -.02em; }
+.close__side { grid-column: 9 / -1; display: grid; gap: 18px; justify-items: start; position: relative; }
+.close__side p { margin: 0; }
+.close__mix { width: 128px; margin-bottom: -4px; }
+.colophon { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: 60px; padding-top: 12px; border-top: 1px solid var(--ink); }
+
+@media (max-width: 980px) {
+  .mast__index { display: none; }
+  .cover__left, .film { grid-column: 1 / -1; }
+  .film { order: -1; }
+  .headline { order: -2; }
+}
+@media (max-width: 639px) {
+  .headline { white-space: normal; line-height: .84; }
+  .headline .ln { display: block; }
+  .headline .sp--mid { display: none; }
+  .mast__line span:nth-child(2) { display: none; }
+  .mast__name { font-size: 24px; }
+  .cta { padding: 11px 14px; font-size: 14px; }
+  .mast .cta { white-space: nowrap; }
+  .film__cap { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .film__cap .bar { grid-column: 1 / -1; grid-row: 2; }
+  .ctrls { grid-column: 1 / -1; justify-content: space-between; }
+  .ctrls button { padding-inline: 0; }
+  .row__name { white-space: normal; font-size: 40px; }
+  .rank__story { font-size: 27vw; }
+  .mf__body { grid-column: 1 / -1; columns: 1; }
+  .values, .pull { grid-column: 1 / -1; grid-row: auto; }
+  .spaces__head h2, .spaces__head p { grid-column: 1 / -1; }
+  .spaces__head p { margin-top: 18px; }
+  .row__btn { grid-template-columns: 2.4rem 1fr 1.4rem; }
+  .row__hl { display: none; }
+  .row__cols { grid-template-columns: 1fr; }
+  .row__cols p { grid-column: 1; }
+  .close__q, .close__side { grid-column: 1 / -1; }
+  .close__side { margin-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="mast" id="mast">
+  <div class="mast__line caps">
+    <span>Amman, Jordan</span>
+    <span>Murals for businesses — Story first, wall second</span>
+    <span class="lang"><a href="#" aria-current="true">EN</a><a href="#" lang="ar">عربي</a></span>
+  </div>
+  <div class="mast__row">
+    <a class="mast__name" href="a.html" aria-label="MURALIZE, home"><span class="glyph" id="mixLogo"></span>MURALIZE</a>
+    <nav class="mast__index" aria-label="Main">
+      <a href="#"><sup>01</sup>Work</a><a href="#spaces"><sup>02</sup>Spaces</a><a href="#"><sup>03</sup>Method</a><a href="#manifesto"><sup>04</sup>Studio</a><a href="#"><sup>05</sup>Questions</a>
+    </nav>
+    <a class="cta" href="#" id="ctaTop"><span class="hide-s">Begin your story</span><span class="show-s">Begin</span> <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section class="grid cover" aria-labelledby="h1">
+    <h1 id="h1" class="headline" aria-label="Make your walls impossible to ignore"><span aria-hidden="true" id="hl">MAKE YOUR WALLS</span></h1>
+    <div class="cover__left">
+      <p class="ignore" aria-hidden="true">impossible<br />to ignore<span class="stop" id="mixStop"></span></p>
+      <p class="lede">MURALIZE is a mural studio in Amman. We turn the <b>story, values and identity</b> of a business into artwork people walk past, sit beside and remember.</p>
+      <div class="cover__actions">
+        <a class="cta" href="#" id="ctaCover">Tell us your story <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="textlink" href="#spaces">Who we create for</a>
+      </div>
+      <div class="cover__foot"><span class="caps">Read on</span><p>The manifesto, the four spaces, and how a wall begins.</p></div>
+    </div>
+    <figure class="film">
+      <div class="film__frame" id="frame">
+        <video id="video" poster="../public/media/commercial-poster.jpg" playsinline muted preload="auto" aria-label="The MURALIZE film, 51 seconds, music only">
+          <source src="../public/media/muralize-commercial-1080.webm" type='video/webm; codecs="vp9, opus"' />
+          <source src="../public/media/muralize-commercial-1080.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <figcaption class="film__cap">
+        <span class="fig"><b>Fig. 1</b>The MURALIZE film</span>
+        <span class="bar" id="bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="51" aria-valuenow="0" tabindex="0"><i id="barFill"></i></span>
+        <span class="ctrls">
+          <button type="button" id="bPlay">Pause</button>
+          <button type="button" id="bSound">Sound on</button>
+          <button type="button" id="bReplay">Replay</button>
+          <span class="time" id="time">0:00 / 0:51</span>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="folio" id="manifesto"><span class="caps">§ 01 — Manifesto</span><span class="pg">p. 2</span></div>
+  <section class="grid manifesto" aria-label="Story first, wall second">
+    <h2 class="rank" id="rank">
+      <span class="rank__story">STORY<sup>first</sup></span>
+      <span class="rank__wall">wall<sup>second</sup></span>
+    </h2>
+    <blockquote class="pull"><span class="mark">Every element on the wall</span> is there for a reason.<cite>The first value</cite></blockquote>
+    <div class="mf__body" id="mfBody">
+      <p>Every project begins with understanding your business: your space, your people and the feeling you want them to have when they walk in. We ask before we sketch, and we listen before we paint.</p>
+      <p>From the first conversation to the final brushstroke, <span class="mark">your story shapes the artwork.</span> You see the concept before it reaches the wall, and nothing is painted until it feels like yours.</p>
+      <p>A café can be playful. A nursery can be elegant. A workplace can be bold. The category of a business never decides its wall; its character does.</p>
+    </div>
+    <ol class="values" aria-label="Our values">
+      <li class="head caps">Five values</li>
+      <li><span class="rn">i.</span><div><b>Meaning</b><span>Nothing decorative for its own sake.</span></div></li>
+      <li><span class="rn">ii.</span><div><b>Listening</b><span>Your story comes before our ideas.</span></div></li>
+      <li><span class="rn">iii.</span><div><b>Craftsmanship</b><span>Finished properly, sketch to brushstroke.</span></div></li>
+      <li><span class="rn">iv.</span><div><b>Reliability</b><span>We keep our word on what we agree.</span></div></li>
+      <li><span class="rn">v.</span><div><b>Respect for your space</b><span>Where your business lives, we work with care.</span></div></li>
+    </ol>
+  </section>
+
+  <div class="folio" id="spaces"><span class="caps">§ 02 — Who we create for</span><span class="pg">p. 3</span></div>
+  <section class="spaces" aria-labelledby="spacesTitle">
+    <div class="grid spaces__head">
+      <h2 id="spacesTitle">Four kinds of space. <em>One way of listening.</em></h2>
+      <p>Restaurants, nurseries, clinics and workplaces ask very different things of a wall. Open one to see where its story might begin.</p>
+    </div>
+    <ol class="idx" id="idx">
+      <li class="row is-open">
+        <button class="row__btn" aria-expanded="true" aria-controls="r1"><span class="row__n">01</span><span class="row__name">Restaurants &amp; cafés</span><span class="row__hl">Create a space worth remembering.</span><span class="row__pm" aria-hidden="true"></span></button>
+        <div class="row__body" id="r1"><div class="row__inner"><div class="row__cols">
+          <p>Behind every menu there is a story: where the recipes come from, why you opened, the atmosphere you want people to feel. A mural brings it onto the wall, where your guests sit, talk and take photos.</p>
+          <ul><li class="caps">Stories we might explore</li><li>The origins of your recipes</li><li>The neighbourhood you belong to</li><li>The feeling of your first opening day</li></ul>
+          <a class="textlink go" href="#">Start a project for a restaurant</a>
+        </div></div></div>
+      </li>
+      <li class="row">
+        <button class="row__btn" aria-expanded="false" aria-controls="r2"><span class="row__n">02</span><span class="row__name">Nurseries &amp; schools</span><span class="row__hl">Create spaces where imagination belongs.</span><span class="row__pm" aria-hidden="true"></span></button>
+        <div class="row__body" id="r2"><div class="row__inner"><div class="row__cols">
+          <p>A nursery or school is where children spend their days and where parents place their trust. A mural can make it warm and welcoming, and reflect the values that shape how you teach and care.</p>
+          <ul><li class="caps">Stories we might explore</li><li>The values you teach</li><li>A world of characters to grow up with</li><li>A welcome that puts parents at ease</li></ul>
+          <a class="textlink go" href="#">Start a project for a nursery</a>
+        </div></div></div>
+      </li>
+      <li class="row">
+        <button class="row__btn" aria-expanded="false" aria-controls="r3"><span class="row__n">03</span><span class="row__name">Clinics &amp; healthcare</span><span class="row__hl">Design for how people feel.</span><span class="row__pm" aria-hidden="true"></span></button>
+        <div class="row__body" id="r3"><div class="row__inner"><div class="row__cols">
+          <p>People arrive at a clinic carrying more than an appointment. Considered artwork can make a waiting room or a corridor feel warmer, calmer and more personal.</p>
+          <ul><li class="caps">Stories we might explore</li><li>Calm forms and soft colour</li><li>The care your practice is known for</li><li>Wayfinding that feels friendly</li></ul>
+          <a class="textlink go" href="#">Start a project for a clinic</a>
+        </div></div></div>
+      </li>
+      <li class="row">
+        <button class="row__btn" aria-expanded="false" aria-controls="r4"><span class="row__n">04</span><span class="row__name">Workplaces &amp; companies</span><span class="row__hl">Give your culture a visible identity.</span><span class="row__pm" aria-hidden="true"></span></button>
+        <div class="row__body" id="r4"><div class="row__inner"><div class="row__cols">
+          <p>Company values often live in documents few people read. A mural puts them where your team works and your visitors arrive, so your culture can be seen and felt.</p>
+          <ul><li class="caps">Stories we might explore</li><li>Your founding story</li><li>The values your team lives by</li><li>A statement wall for reception</li></ul>
+          <a class="textlink go" href="#">Start a project for a workplace</a>
+        </div></div></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="grid close" aria-label="Begin">
+    <h2 class="close__q">Every wall starts with <em>your story.</em></h2>
+    <div class="close__side">
+      <span class="close__mix" id="mixClose"></span>
+      <p>A few questions about your business and your space. About five minutes, and a starting point, not a commitment.</p>
+      <a class="cta" href="#" id="ctaClose">Tell us your story <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+    <div class="colophon caps"><span>© MURALIZE · Amman</span><span>Concept A — Bold editorial</span></div>
+  </section>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/mix.js"></script>
+<script>
+(function () {
+  var reduce = Concept.reduce;
+
+  /* Masthead tightens once the cover scrolls away */
+  var mast = document.getElementById('mast');
+  addEventListener('scroll', function () { mast.classList.toggle('is-small', scrollY > 60); }, { passive: true });
+
+  /* Headline letters: the condensed width axis opens up under the cursor */
+  var hl = document.getElementById('hl');
+  function word(w) { return w.split('').map(function (c) { return '<span class="l">' + c + '</span>'; }).join(''); }
+  hl.innerHTML = '<span class="ln">' + word('MAKE') + '<span class="sp"></span>' + word('YOUR') + '</span><span class="sp sp--mid"></span><span class="ln">' + word('WALLS') + '</span>';
+  var letters = [].slice.call(hl.querySelectorAll('.l'));
+  var h1 = hl.parentElement, base = 0;
+  /* Set the line to the full measure of the page, whatever the viewport */
+  function fit() {
+    h1.style.fontSize = ''; hl.style.transform = '';
+    var lines = innerWidth < 640 ? [].slice.call(hl.querySelectorAll('.ln')) : [hl];
+    var used = Math.max.apply(null, lines.map(function (l) { return l.getBoundingClientRect().width; }));
+    if (used) { base = parseFloat(getComputedStyle(h1).fontSize) * h1.clientWidth / used * 0.995; h1.style.fontSize = base + 'px'; }
+  }
+  document.fonts.ready.then(fit); addEventListener('resize', fit);
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    var raf = 0, px = -9999, py = -9999;
+    function paint() {
+      raf = 0;
+      letters.forEach(function (l) {
+        var r = l.getBoundingClientRect();
+        var d = Math.hypot(px - (r.left + r.width / 2), (py - (r.top + r.height / 2)) * 0.6);
+        var t = Math.max(0, 1 - d / (innerWidth * 0.16));
+        l.style.setProperty('--w', (75 + t * 25).toFixed(1) + '%');
+      });
+      clearTimeout(paint.t); paint.t = setTimeout(squeeze, 520);
+    }
+    function squeeze() { hl.style.transform = ''; var w = hl.getBoundingClientRect().width, a = h1.clientWidth; hl.style.transform = w > a ? 'scaleX(' + (a / w) + ')' : ''; }
+    hl.parentElement.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(paint); });
+    hl.parentElement.addEventListener('pointerleave', function () { px = py = -9999; if (!raf) raf = requestAnimationFrame(paint); });
+  }
+
+  /* Mix: the logo glyph, the full stop, and the signature at the close */
+  var logo = MixKit.mount(document.getElementById('mixLogo'), { lid: 'peek', look: 'pointer', shadow: false });
+  var stop = MixKit.mount(document.getElementById('mixStop'), { lid: 'peek', look: 'pointer', shadow: false });
+  var closeMix = MixKit.mount(document.getElementById('mixClose'), { lid: 'peek', look: 'pointer' });
+  function perform(m) { m.follow(false).look({ x: .9, y: -.6 }).lid('open').arm('raise'); setTimeout(function () { m.burst(); }, 250); }
+  function rest(m) { m.arm('none').lid('peek').follow(true); }
+  [['ctaCover', stop], ['ctaTop', logo], ['ctaClose', closeMix]].forEach(function (p) {
+    var el = document.getElementById(p[0]);
+    el.addEventListener('mouseenter', function () { perform(p[1]); });
+    el.addEventListener('focus', function () { perform(p[1]); });
+    el.addEventListener('mouseleave', function () { rest(p[1]); });
+    el.addEventListener('blur', function () { rest(p[1]); });
+  });
+
+  /* The film */
+  var video = document.getElementById('video');
+  var f = Concept.film(video);
+  var bPlay = document.getElementById('bPlay'), bSound = document.getElementById('bSound');
+  var fill = document.getElementById('barFill'), time = document.getElementById('time'), bar = document.getElementById('bar');
+  function sync() {
+    bPlay.textContent = f.playing() ? 'Pause' : (video.ended ? 'Play again' : 'Play');
+    bSound.textContent = video.muted ? 'Sound on' : 'Sound off';
+  }
+  f.on('play', sync).on('pause', sync).on('ended', sync).on('volumechange', sync);
+  f.on('timeupdate', function () {
+    var d = video.duration || 51.6;
+    fill.style.transform = 'scaleX(' + (video.currentTime / d) + ')';
+    time.textContent = Concept.fmt(video.currentTime) + ' / ' + Concept.fmt(d);
+    bar.setAttribute('aria-valuenow', Math.round(video.currentTime));
+  });
+  bPlay.onclick = f.toggle; document.getElementById('bReplay').onclick = f.replay;
+  bSound.onclick = function () { f.sound(); };
+  document.getElementById('frame').onclick = f.toggle;
+  function seek(e) { var r = bar.getBoundingClientRect(); video.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (video.duration || 51.6); }
+  bar.addEventListener('pointerdown', seek);
+  bar.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') video.currentTime += 5; if (e.key === 'ArrowLeft') video.currentTime -= 5; });
+  // The full stop listens: lid opens when the sound comes on
+  f.on('volumechange', function () { if (!video.muted) { stop.lid('open').squash(); } else stop.lid('peek'); });
+  sync();
+
+  /* Spaces index: one row open at a time */
+  var rows = [].slice.call(document.querySelectorAll('.row'));
+  rows.forEach(function (row) {
+    var btn = row.querySelector('.row__btn');
+    btn.addEventListener('click', function () {
+      var open = !row.classList.contains('is-open');
+      rows.forEach(function (r) { r.classList.remove('is-open'); r.querySelector('.row__btn').setAttribute('aria-expanded', 'false'); });
+      if (open) { row.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  Concept.reveal('.rank, .mark, .pull', { threshold: .35 });
+})();
+</script>
+</body>
+</html>

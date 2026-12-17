@@ -1,0 +1,17 @@
+.ws { width: 100%; height: auto; display: block; }
+.ws-wall { fill: var(--art-wall, #F6F3EC); }
+.ws-floor { fill: var(--art-floor, #E4DDCE); }
+.ws-layer { transform-box: fill-box; }
+.ws-sketch { transition: opacity .8s ease; }
+.ws.is-painted .ws-sketch { opacity: 0; }
+
+/* Blank wall: mural layers wait off-canvas */
+.ws:not(.is-painted) .ws-layer--x { clip-path: inset(0 100% 0 0); }
+.ws:not(.is-painted) .ws-layer--y { clip-path: inset(0 0 100% 0); }
+.ws:not(.is-painted) .ws-layer--r { clip-path: circle(0% at 50% 50%); }
+.ws.is-painted .ws-layer--x, .ws.is-painted .ws-layer--y { clip-path: inset(0 0 0 0); }
+.ws.is-painted .ws-layer--r { clip-path: circle(75% at 50% 50%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ws--animate .ws-layer { transition: clip-path 1.25s var(--ease-in-out); transition-delay: calc(var(--i) * 220ms + var(--base-delay, 0ms)); }
+}

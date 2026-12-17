@@ -1,0 +1,7 @@
+.contact-missing { color: var(--fg-muted); max-width: 28rem; font-size: var(--fs-small); }
+.contact-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.contact-list li { display: grid; gap: .15rem; }
+.contact-list .label { color: var(--fg-faint); }
+.contact-list a { font-size: 1.15rem; text-decoration: none; border-bottom: 1px solid var(--rule); justify-self: start; unicode-bidi: isolate; }
+.contact-list a:hover { border-bottom-color: currentColor; }
+.contact-list--compact a { font-size: 1rem; }

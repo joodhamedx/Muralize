@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept C · Artistic playground · MURALIZE</title>
+<link rel="icon" href="../public/brand/favicon-32.png" />
+<link rel="stylesheet" href="assets/base.css" />
+<style>
+/* ======================================================================
+   CONCEPT C — ARTISTIC PLAYGROUND
+   The studio table. Things are taped, pinned, swatched and annotated.
+   Wide Bricolage does the shouting, Instrument Serif italic scribbles
+   in the margins, and Mix is a working member of the studio.
+   ====================================================================== */
+:root { --m: clamp(18px, 3vw, 48px); --disp: 'Bricolage', sans-serif; --serif: 'Instrument Serif', Georgia, serif; --sans: 'Instrument Sans', system-ui, sans-serif; --graphite: #7D8291; --tape: rgba(232, 226, 205, .86); }
+html, body { overflow-x: clip; }
+body {
+  color: var(--ink); font: 400 17px/1.55 var(--sans);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .12 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection { background: var(--blue); }
+.note { font: italic 400 21px/1.2 var(--serif); color: var(--graphite); }
+.tape { position: absolute; width: 92px; height: 26px; background: var(--tape); box-shadow: 0 1px 2px rgba(28, 32, 51, .12); z-index: 3;
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0), repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 4px); mask-composite: add; }
+.draw path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-in .draw path, .draw.is-in path { transition: stroke-dashoffset 1.2s var(--ease) var(--d, .2s); stroke-dashoffset: 0; }
+.no-js .draw path, .reduce .draw path { stroke-dashoffset: 0; }
+
+/* ---------- Nav: tape and a paint chip ---------- */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--m); position: relative; z-index: 20; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { height: 50px; width: auto; }
+.brand b { font: 800 22px/1 var(--disp); letter-spacing: .02em; color: var(--velvet); }
+.strips { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.strips a { display: block; padding: 8px 16px 7px; background: var(--tape); font: 500 15px/1 var(--sans); text-decoration: none; transform: rotate(var(--r, -1deg)); box-shadow: 0 1px 2px rgba(28, 32, 51, .1); transition: transform .35s var(--ease), background .3s;
+  clip-path: polygon(0 6%, 4% 0, 9% 8%, 14% 1%, 100% 0, 97% 30%, 100% 62%, 96% 100%, 60% 95%, 0 100%, 3% 55%); }
+.strips li:nth-child(2) a { --r: 1.4deg; } .strips li:nth-child(3) a { --r: -.6deg; } .strips li:nth-child(4) a { --r: 2deg; }
+.strips a:hover, .strips a:focus-visible { transform: rotate(0) translateY(-3px); background: #EFE6C7; }
+.chip { display: grid; grid-template-rows: 46px auto; width: 168px; background: #fff; padding: 6px 6px 8px; text-decoration: none; box-shadow: 0 2px 0 rgba(28, 32, 51, .08), 0 10px 22px -12px rgba(28, 32, 51, .35); transform: rotate(2deg); transition: transform .4s var(--ease); }
+.chip i { background: var(--velvet); }
+.chip span { padding-top: 6px; font: 600 13px/1.25 var(--sans); }
+.chip small { display: block; font: 500 10px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); }
+.chip:hover, .chip:focus-visible { transform: rotate(-1deg) translateY(-4px); }
+.lang { font: italic 19px/1 var(--serif); text-decoration: none; }
+
+/* ---------- Hero collage ---------- */
+.hero { position: relative; padding: 10px var(--m) 70px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; }
+.hero h1 { margin: 0; display: contents; }
+.h-top, .h-bot { pointer-events: none; }
+.h-top { grid-column: 1 / -1; grid-row: 1; white-space: nowrap; font: 800 clamp(44px, 7vw, 126px)/.9 var(--disp); letter-spacing: -.035em; position: relative; z-index: 4; }
+.h-bot { grid-column: 6 / -1; grid-row: 3; justify-self: end; text-align: right; font: 800 clamp(56px, 9.6vw, 172px)/.86 var(--disp); letter-spacing: -.035em; margin-top: -.5em; margin-right: -.02em; position: relative; z-index: 4; }
+.h-bot em { font: italic 400 1.04em/1 var(--serif); letter-spacing: -.02em; color: var(--velvet); }
+.h-top .hl { position: relative; white-space: nowrap; }
+.h-top .hl svg { position: absolute; left: -2%; right: -2%; bottom: -.12em; width: 104%; height: .32em; color: var(--blue); z-index: -1; }
+.h-top .hl svg path { stroke-width: 16; }
+
+.board { grid-column: 3 / span 8; grid-row: 2; position: relative; margin-top: clamp(14px, 2vw, 30px); z-index: 2; }
+.frame { position: relative; background: #fff; padding: 12px 12px 48px; transform: rotate(-1.2deg); box-shadow: 0 2px 0 rgba(28, 32, 51, .06), 0 30px 60px -30px rgba(28, 32, 51, .45); }
+.frame .tape:nth-of-type(1) { top: -12px; left: -26px; transform: rotate(-32deg); }
+.frame .tape:nth-of-type(2) { top: -10px; right: -24px; transform: rotate(28deg); }
+.frame .tape:nth-of-type(3) { bottom: 6px; left: -22px; transform: rotate(24deg); }
+.screen { position: relative; aspect-ratio: 16 / 9; background: #0f1120; overflow: hidden; cursor: pointer; }
+.screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame__foot { position: absolute; left: 40px; right: 14px; bottom: 10px; display: flex; align-items: center; gap: 14px; }
+.frame__foot .scrub { order: 3; margin-right: 34%; }
+.frame__foot .note { color: var(--ink); font-size: 19px; }
+.btns { display: flex; gap: 6px; }
+.b { border: 1.5px solid var(--ink); background: var(--paper); border-radius: 99px; padding: 5px 12px; font: 600 12.5px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s, transform .3s var(--ease); }
+.b:hover, .b:focus-visible { background: var(--ink); color: var(--paper); transform: rotate(-2deg); }
+.b--on { background: var(--blue); }
+.scrub { position: relative; flex: 1; height: 14px; cursor: pointer; }
+.scrub svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scrub .track { stroke: rgba(28, 32, 51, .25); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.scrub .prog { stroke: var(--velvet); stroke-width: 4; stroke-linecap: round; }
+.film-mix { position: absolute; width: clamp(110px, 11vw, 168px); right: -5.6%; bottom: 20px; z-index: 5; }
+
+.ann { position: absolute; z-index: 5; pointer-events: none; }
+.ann svg { display: block; color: var(--graphite); }
+.ann svg path { stroke-width: 1.8; }
+.ann--a { left: calc(var(--m) - .5%); top: 36%; width: 14%; }
+.ann--a .note { display: block; margin-bottom: 8px; }
+.ann--b { right: calc(var(--m) - .5%); top: 50%; width: 13%; text-align: left; }
+.hero__lede { grid-column: 1 / span 4; grid-row: 3; align-self: end; margin: 0; padding-bottom: 6px; max-width: 22em; position: relative; z-index: 4; }
+.hero__lede b { font-weight: 600; }
+
+/* ---------- Paint the wall ---------- */
+.paint { position: relative; padding: 60px var(--m) 40px; }
+.paint__head { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: end; margin-bottom: 22px; }
+.paint__head h2 { margin: 0; font: 800 clamp(34px, 3.8vw, 60px)/.95 var(--disp); letter-spacing: -.03em; }
+.paint__head h2 em { font: italic 400 1.08em/1 var(--serif); color: var(--velvet); letter-spacing: -.01em; }
+.paint__head .note { margin: 0; max-width: 20em; }
+.tools { display: flex; gap: 10px; align-items: center; }
+.pot { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--ink); cursor: pointer; background: var(--c); transition: transform .3s var(--ease); }
+.pot[aria-pressed='true'] { transform: scale(1.18); box-shadow: 0 0 0 2.5px var(--ink); }
+.tools .sep { width: 1px; height: 26px; background: rgba(28, 32, 51, .25); margin: 0 4px; }
+.wall { position: relative; height: clamp(340px, 46vw, 620px); border-radius: 4px; overflow: hidden; touch-action: none; cursor: crosshair; box-shadow: inset 0 0 0 1px rgba(28, 32, 51, .12); }
+.wall__art, .wall__sketch { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 5%; }
+.wall__art { background: var(--velvet); color: var(--paper); }
+.wall__swash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wl { position: relative; display: block; white-space: nowrap; justify-self: start; }
+.wl-1 { font: italic 400 clamp(44px, 7vw, 120px)/1 var(--serif); }
+.wl-2 { font: 800 var(--fit, 12vw)/.82 var(--disp); letter-spacing: -.045em; margin-left: -.04em; }
+.wall__art .wl-2 { color: var(--paper); }
+.wall__art .wl-2 span { color: var(--blue); }
+.wall__art .wl-1 { color: var(--ink); }
+.wall__sketch { pointer-events: none; color: transparent; -webkit-text-stroke: 1.2px rgba(28, 32, 51, .42); z-index: 3; mix-blend-mode: multiply; }
+.wall__sketch .wl-1 { -webkit-text-stroke-width: .9px; }
+.wall__grid { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .45;
+  background: linear-gradient(rgba(125, 130, 145, .35) 1px, transparent 1px) 0 0 / 100% 25%, linear-gradient(90deg, rgba(125, 130, 145, .35) 1px, transparent 1px) 0 0 / 12.5% 100%; mix-blend-mode: multiply; }
+.wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.wall__mix { position: absolute; width: 120px; z-index: 6; left: 0; top: 0; transform: translate(-50%, -78%); pointer-events: none; opacity: 0; transition: opacity .3s; }
+.wall.is-auto .wall__mix { opacity: 1; }
+.wall__meter { position: absolute; right: 16px; bottom: 14px; z-index: 6; background: var(--paper); padding: 6px 12px; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; border-radius: 99px; box-shadow: 0 0 0 1px rgba(28, 32, 51, .2); }
+.wall__hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg); z-index: 6; pointer-events: none; background: var(--ink); color: var(--paper); padding: 10px 18px; font: italic 22px/1 var(--serif); border-radius: 99px; transition: opacity .4s; }
+.wall.is-touched .wall__hint { opacity: 0; }
+.paint__foot { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; }
+.paint__foot .note { font-size: 19px; }
+
+/* ---------- Pick the feeling ---------- */
+.feel { position: relative; padding: 70px var(--m) 110px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+.feel__left h2 { margin: 0 0 14px; font: 800 clamp(34px, 3.8vw, 60px)/.95 var(--disp); letter-spacing: -.03em; }
+.feel__left h2 em { font: italic 400 1.08em/1 var(--serif); color: var(--velvet); }
+.feel__left p { margin: 0 0 26px; max-width: 30em; }
+.label { font: 600 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); display: block; margin: 0 0 12px; }
+.sectors { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.sectors button { border: 1.5px solid var(--ink); background: none; border-radius: 99px; padding: 9px 16px; font: 500 15px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s; }
+.sectors button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.sw { all: unset; box-sizing: border-box; cursor: grab; display: grid; grid-template-rows: 64px auto; background: #fff; padding: 5px 5px 8px; box-shadow: 0 1px 0 rgba(28, 32, 51, .08), 0 8px 18px -12px rgba(28, 32, 51, .4); transform: rotate(var(--r, 0deg)); transition: transform .35s var(--ease), opacity .3s; touch-action: none; user-select: none; }
+.sw i { background: var(--c); }
+.sw span { padding-top: 6px; font: 600 13px/1.2 var(--sans); }
+.sw small { display: block; font: 500 10px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); }
+.sw:hover, .sw:focus-visible { transform: rotate(0) translateY(-4px); }
+.sw:focus-visible { outline: 2px solid var(--velvet); outline-offset: 3px; }
+.sw[aria-pressed='true'] { opacity: .35; }
+.sw.is-drag { position: fixed; z-index: 100; cursor: grabbing; transform: rotate(-4deg) scale(1.06); transition: none; pointer-events: none; }
+
+.card { position: relative; background: #fff; padding: 38px 40px 34px; transform: rotate(1.2deg); box-shadow: 0 2px 0 rgba(28, 32, 51, .06), 0 30px 60px -30px rgba(28, 32, 51, .45);
+  background-image: repeating-linear-gradient(transparent 0 37px, rgba(143, 176, 224, .55) 37px 38px); background-position: 0 70px; transition: box-shadow .3s; }
+.card::before { content: ''; position: absolute; top: 0; bottom: 0; left: 26px; width: 1.5px; background: rgba(142, 44, 58, .45); }
+.card.is-over { box-shadow: 0 0 0 3px var(--blue), 0 30px 60px -30px rgba(28, 32, 51, .45); }
+.card .tape { top: -14px; left: 50%; margin-left: -46px; transform: rotate(-3deg); }
+.card__title { display: flex; justify-content: space-between; align-items: baseline; padding-left: 10px; margin-bottom: 22px; }
+.card__title b { font: 800 20px/1 var(--disp); letter-spacing: -.01em; }
+.sentence { padding-left: 10px; margin: 0; font: 400 clamp(30px, 3vw, 46px)/1.25 var(--serif); min-height: 3.75em; }
+.slot { display: inline-block; min-width: 3.2em; padding: 0 .18em; border-bottom: 2px dashed rgba(28, 32, 51, .35); color: var(--graphite); font-style: italic; transition: background .4s, color .3s; }
+.slot.is-filled { border-bottom: 0; color: var(--ink); background: linear-gradient(var(--hi, var(--blue)), var(--hi, var(--blue))) 0 88% / 100% 40% no-repeat; }
+.slot.is-pop { animation: pop .5s var(--ease); }
+@keyframes pop { 40% { transform: scale(1.12) rotate(-2deg); } }
+.card__foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding-left: 10px; }
+.card__foot .note { font-size: 18px; }
+.go { display: inline-flex; align-items: center; gap: 10px; background: var(--velvet); color: var(--paper); padding: 13px 20px; border-radius: 99px; font: 600 15px/1 var(--sans); text-decoration: none; transition: transform .3s var(--ease), background .3s; }
+.go:hover, .go:focus-visible { background: var(--ink); transform: rotate(-2deg); }
+.go[aria-disabled='true'] { background: rgba(28, 32, 51, .25); pointer-events: none; }
+.card-mix { position: absolute; width: 112px; right: -38px; top: -88px; }
+.clearbtn { all: unset; cursor: pointer; font: italic 18px/1 var(--serif); text-decoration: underline; text-underline-offset: 3px; }
+
+.foot { display: flex; justify-content: space-between; padding: 26px var(--m) 100px; border-top: 1.5px dashed rgba(28, 32, 51, .25); }
+.foot .note { color: var(--ink); }
+
+@media (max-width: 960px) {
+  .strips { display: none; }
+  .chip { width: 130px; grid-template-rows: 30px auto; }
+  .board { grid-column: 1 / -1; }
+  .h-top { grid-column: 1 / -1; white-space: normal; }
+  .h-bot { grid-column: 1 / -1; margin-top: .25em; }
+  .hero__lede { grid-column: 1 / -1; grid-row: 4; margin-top: 26px; }
+  .ann { display: none; }
+  .film-mix { right: -4px; bottom: auto; top: -62px; width: 80px; }
+  .frame__foot { flex-wrap: wrap; position: static; padding-top: 10px; }
+  .frame { padding-bottom: 12px; }
+  .frame__foot .scrub { order: 3; flex-basis: 100%; margin-right: 0; }
+  .frame__foot { padding-left: 0; }
+  .paint__head { grid-template-columns: 1fr; }
+  .feel { grid-template-columns: 1fr; }
+  .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sw { grid-template-rows: 40px auto; }
+  .card { padding: 30px 22px 26px; }
+  .card-mix { right: -8px; top: -70px; width: 86px; }
+
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="c.html" aria-label="MURALIZE, home"><img src="../brand/logos/muralize-en-on-light.webp" alt="MURALIZE" onerror="this.remove()" /></a>
+  <ul class="strips">
+    <li><a href="#">Work</a></li>
+    <li><a href="#feel">Spaces</a></li>
+    <li><a href="#paint">Method</a></li>
+    <li><a href="#">Studio</a></li>
+  </ul>
+  <a class="lang" href="#" lang="ar">عربي</a>
+  <a class="chip" href="#"><i></i><span><small>Velvet · 8E2C3A</small>Begin your story</span></a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1">
+      <span class="h-top">Imagine what <span class="hl">your wall<svg class="draw" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 26 C 60 12, 140 30, 200 18 S 280 14, 296 22" /></svg></span></span>
+      <span class="h-bot">can <em>be.</em></span>
+    </h1>
+
+    <div class="board">
+      <div class="frame">
+        <span class="tape"></span><span class="tape"></span><span class="tape"></span>
+        <div class="screen" id="screen">
+          <video id="video" poster="../public/media/commercial-poster.jpg" playsinline muted preload="auto" aria-label="The MURALIZE film, 51 seconds, music only">
+            <source src="../public/media/muralize-commercial-1080.webm" type='video/webm; codecs="vp9, opus"' />
+            <source src="../public/media/muralize-commercial-1080.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="frame__foot">
+          <span class="note">our film, 0:51</span>
+          <span class="scrub" id="scrub" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="51" aria-valuenow="0" tabindex="0"><svg preserveAspectRatio="none" viewBox="0 0 100 14"><line class="track" x1="0" y1="7" x2="100" y2="7" /><line class="prog" id="prog" x1="0" y1="7" x2="0" y2="7" /></svg></span>
+          <span class="btns">
+            <button class="b" id="bPlay" type="button">Pause</button>
+            <button class="b" id="bSound" type="button">Sound</button>
+            <button class="b" id="bReplay" type="button">Again</button>
+          </span>
+        </div>
+        <div class="film-mix" id="filmMix"></div>
+      </div>
+    </div>
+
+    <div class="ann ann--a" aria-hidden="true">
+      <span class="note">press for sound, it has music</span>
+      <svg class="draw" viewBox="0 0 160 90" width="100%"><path pathLength="1" d="M8 8 C 40 40, 90 30, 120 62 M 104 62 L 122 64 L 118 46" style="--d:.9s" /></svg>
+    </div>
+    <div class="ann ann--b" aria-hidden="true">
+      <span class="note">Mix. He watches it every single time.</span>
+      <svg class="draw" viewBox="0 0 140 80" width="80%"><path pathLength="1" d="M110 6 C 100 40, 60 30, 14 66 M 16 46 L 12 68 L 34 70" style="--d:1.2s" /></svg>
+    </div>
+
+    <p class="hero__lede">MURALIZE is a mural studio in Amman. We listen to the <b>story behind your business</b>, sketch it, show you, and paint it.</p>
+  </section>
+
+  <section class="paint" id="paint" aria-labelledby="paintTitle">
+    <div class="paint__head">
+      <h2 id="paintTitle">See it before <em>we paint it.</em></h2>
+      <p class="note">Every wall starts as a pencil sketch. Pick a colour and paint over it, then let Mix reveal the finished wall.</p>
+      <div class="tools" role="group" aria-label="Brush">
+        <button class="pot" style="--c:#8E2C3A" aria-pressed="true" aria-label="Velvet brush"></button>
+        <button class="pot" style="--c:#8FB0E0" aria-pressed="false" aria-label="Powder blue brush"></button>
+        <button class="pot" style="--c:#1C2033" aria-pressed="false" aria-label="Ink brush"></button>
+        <span class="sep"></span>
+        <button class="b" id="auto" type="button">Let Mix finish it</button>
+        <button class="b" id="clear" type="button">Start over</button>
+      </div>
+    </div>
+    <div class="wall" id="wall" aria-label="A sketch of a wall that reads: Made to be remembered. Paint over it to reveal the colour.">
+      <div class="wall__art" aria-hidden="true"><svg class="wall__swash" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M-20 150 C 120 90, 260 210, 420 140 S 700 60, 1020 130" fill="none" stroke="#8FB0E0" stroke-width="120" stroke-linecap="round" /><path d="M560 470 C 700 410, 860 450, 1030 400" fill="none" stroke="#1C2033" stroke-width="70" stroke-linecap="round" /><path d="M30 60 C 90 40, 160 56, 220 38" fill="none" stroke="#F6F3EC" stroke-width="10" stroke-linecap="round" opacity=".7" /></svg><span class="wl wl-1">made to be</span><span class="wl wl-2">REMEMBER<span>ED.</span></span></div>
+      <canvas id="cv"></canvas>
+      <div class="wall__grid" aria-hidden="true"></div>
+      <div class="wall__sketch" aria-hidden="true"><span class="wl wl-1">made to be</span><span class="wl wl-2">REMEMBERED.</span></div>
+      <div class="wall__mix" id="wallMix"></div>
+      <div class="wall__hint">drag to paint</div>
+      <div class="wall__meter" id="meter" aria-live="polite">0% painted</div>
+    </div>
+    <div class="paint__foot">
+      <span class="note">On a real project you see the concept on a photo of your own wall, before a brush touches it.</span>
+      <span class="note">Your brushstrokes stay on this page.</span>
+    </div>
+  </section>
+
+  <section class="feel" id="feel" aria-labelledby="feelTitle">
+    <div class="feel__left">
+      <h2 id="feelTitle">What should your space <em>feel like?</em></h2>
+      <p>Choose your kind of space, then drag two feelings onto the brief, or simply tap them. This is how every MURALIZE project starts: with a feeling, not a style.</p>
+      <span class="label">Your space</span>
+      <div class="sectors" id="sectors">
+        <button aria-pressed="true" data-s="café">Restaurant or café</button>
+        <button aria-pressed="false" data-s="nursery">Nursery or school</button>
+        <button aria-pressed="false" data-s="clinic">Clinic</button>
+        <button aria-pressed="false" data-s="workplace">Workplace</button>
+      </div>
+      <span class="label">Feelings</span>
+      <div class="chips" id="chips">
+        <button class="sw" style="--c:#C8665F;--r:-2deg" data-f="warm" aria-pressed="false"><i></i><span><small>No. 01</small>Warm</span></button>
+        <button class="sw" style="--c:#A9C2E8;--r:1.5deg" data-f="calm" aria-pressed="false"><i></i><span><small>No. 02</small>Calm</span></button>
+        <button class="sw" style="--c:#8E2C3A;--r:-1deg" data-f="bold" aria-pressed="false"><i></i><span><small>No. 03</small>Bold</span></button>
+        <button class="sw" style="--c:#8FB0E0;--r:2deg" data-f="playful" aria-pressed="false"><i></i><span><small>No. 04</small>Playful</span></button>
+        <button class="sw" style="--c:#1C2033;--r:1deg" data-f="elegant" aria-pressed="false"><i></i><span><small>No. 05</small>Elegant</span></button>
+        <button class="sw" style="--c:#B9BEC8;--r:-2deg" data-f="nostalgic" aria-pressed="false"><i></i><span><small>No. 06</small>Nostalgic</span></button>
+        <button class="sw" style="--c:#DCE7FA;--r:-1.5deg" data-f="fresh" aria-pressed="false"><i></i><span><small>No. 07</small>Fresh</span></button>
+        <button class="sw" style="--c:#5A2030;--r:1.2deg" data-f="welcoming" aria-pressed="false"><i></i><span><small>No. 08</small>Welcoming</span></button>
+      </div>
+    </div>
+
+    <div class="card" id="card" aria-live="polite">
+      <span class="tape"></span>
+      <div class="card-mix" id="cardMix"></div>
+      <div class="card__title"><b>The brief</b><span class="note">drop feelings here</span></div>
+      <p class="sentence" id="sentence"></p>
+      <div class="card__foot">
+        <button class="clearbtn" id="reset" type="button">clear</button>
+        <a class="go" href="#" id="go" aria-disabled="true">Take this to the questionnaire</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><span class="note">MURALIZE · Amman, Jordan</span><span class="note">Concept C — Artistic playground</span></footer>
+</main>
+
+<script src="assets/common.js"></script>
+<script src="assets/mix.js"></script>
+<script>
+(function () {
+  var reduce = Concept.reduce;
+  if (reduce) document.documentElement.classList.add('reduce');
+  Concept.reveal('.hero, .ann', { threshold: .1 });
+
+  /* ---------- The taped film, and Mix watching it ---------- */
+  var video = document.getElementById('video');
+  var f = Concept.film(video);
+  var mix = MixKit.mount(document.getElementById('filmMix'), { lid: 'peek', look: { x: -.9, y: -.5 } });
+  var bPlay = document.getElementById('bPlay'), bSound = document.getElementById('bSound'), prog = document.getElementById('prog'), scrub = document.getElementById('scrub');
+  function sync() {
+    var on = f.playing();
+    bPlay.textContent = on ? 'Pause' : (video.ended ? 'Again' : 'Play');
+    bSound.textContent = video.muted ? 'Sound' : 'Mute';
+    bSound.classList.toggle('b--on', !video.muted);
+    // Playing: he watches the screen. Paused: he looks at you.
+    if (on) mix.follow(false).look({ x: -.9, y: -.55 }); else mix.follow(true);
+  }
+  ['play', 'pause', 'ended', 'volumechange'].forEach(function (e) { f.on(e, sync); });
+  f.on('timeupdate', function () { var p = video.currentTime / (video.duration || 51.6) * 100; prog.setAttribute('x2', p); scrub.setAttribute('aria-valuenow', Math.round(video.currentTime)); });
+  f.on('volumechange', function () { if (!video.muted) mix.lid('open').squash(); else mix.lid('peek'); });
+  f.on('replay', function () { mix.arm('raise').burst(); setTimeout(function () { mix.arm('none'); }, 1400); });
+  f.on('ended', function () { mix.arm('wave'); setTimeout(function () { mix.arm('none'); }, 2400); });
+  bPlay.onclick = f.toggle; document.getElementById('screen').onclick = f.toggle;
+  bSound.onclick = function () { f.sound(); };
+  document.getElementById('bReplay').onclick = f.replay;
+  scrub.addEventListener('pointerdown', function (e) { var r = scrub.getBoundingClientRect(); video.currentTime = (e.clientX - r.left) / r.width * (video.duration || 51.6); });
+  scrub.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') video.currentTime += 5; if (e.key === 'ArrowLeft') video.currentTime -= 5; });
+  sync();
+
+  /* ---------- Paint the wall ---------- */
+  var wall = document.getElementById('wall'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var meter = document.getElementById('meter');
+  var colour = '#8E2C3A', W = 0, H = 0, dpr = 1, painted = 0;
+  var wmix = MixKit.mount(document.getElementById('wallMix'), { lid: 'open', arm: 'raise', look: { x: .6, y: .6 }, shadow: false });
+  var wmixEl = document.getElementById('wallMix');
+
+  function cover() {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#F6F3EC'; ctx.fillRect(0, 0, W, H);
+    painted = 0; meter.textContent = '0% painted';
+  }
+  function size() {
+    var r = wall.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+    if (Math.round(r.width) === W && Math.round(r.height) === H) return;
+    W = Math.round(r.width); H = Math.round(r.height);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cover();
+  }
+  /* The brush: paint lifts the pencil sketch to reveal the finished wall. A coloured fringe follows the bristles. */
+  var last = null;
+  /* Your brush lays real colour. Mix's brush lifts everything to show the finished design. */
+  var erase = false;
+  function dab(x, y, rad) {
+    ctx.globalCompositeOperation = erase ? 'destination-out' : 'source-over';
+    ctx.fillStyle = colour;
+    for (var i = 0; i < 7; i++) {
+      var a = Math.random() * 6.283, d = Math.random() * rad * .35;
+      ctx.globalAlpha = erase ? 1 : .55 + Math.random() * .3;
+      ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, rad * (.55 + Math.random() * .4), 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function fringe(x, y, rad) {
+    if (erase) return;
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = colour; ctx.globalAlpha = .7;
+    for (var i = 0; i < 4; i++) { var a = Math.random() * 6.283, d = rad * (.9 + Math.random() * .25); ctx.beginPath(); ctx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 + Math.random() * 2.4, 0, 6.283); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  function stroke(x, y, rad) {
+    if (last) {
+      var dx = x - last.x, dy = y - last.y, n = Math.max(1, Math.hypot(dx, dy) / (rad * .3));
+      for (var i = 1; i <= n; i++) { var px = last.x + dx * i / n, py = last.y + dy * i / n; dab(px, py, rad); if (i % 3 === 0) fringe(px, py, rad); }
+    } else dab(x, y, rad);
+    last = { x: x, y: y };
+  }
+  function measure() {
+    var data = ctx.getImageData(0, 0, cv.width, cv.height).data, clear = 0, tot = 0;
+    for (var i = 0; i < data.length; i += 4 * 37) { tot++; if (data[i + 3] < 40 || Math.abs(data[i] - 246) + Math.abs(data[i + 1] - 243) + Math.abs(data[i + 2] - 236) > 30) clear++; }
+    painted = Math.round(clear / tot * 100);
+    meter.textContent = painted + '% painted';
+  }
+  var mt = 0; function later() { clearTimeout(mt); mt = setTimeout(measure, 120); }
+  var down = false, rad = function () { return Math.max(18, W / 28); };
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', function (e) { if (auto) return; down = true; last = null; wall.classList.add('is-touched'); cv.setPointerCapture(e.pointerId); var p = pos(e); stroke(p.x, p.y, rad()); });
+  cv.addEventListener('pointermove', function (e) { if (!down) return; var p = pos(e); stroke(p.x, p.y, rad()); later(); });
+  ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { down = false; last = null; measure(); }); });
+
+  document.querySelectorAll('.pot').forEach(function (b) {
+    b.addEventListener('click', function () { document.querySelectorAll('.pot').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); colour = getComputedStyle(b).getPropertyValue('--c').trim(); });
+  });
+  document.getElementById('clear').onclick = function () { auto = false; erase = false; wall.classList.remove('is-auto', 'is-touched'); cover(); };
+
+  /* Mix finishes the wall, in long horizontal passes like a real painter */
+  var auto = false;
+  document.getElementById('auto').onclick = function () {
+    wall.classList.add('is-touched');
+    if (reduce) { ctx.clearRect(0, 0, W, H); measure(); return; }
+    if (auto) return; auto = true; erase = true; wall.classList.add('is-auto'); last = null;
+    var r = rad() * 1.5, rows = Math.ceil(H / (r * 1.3)), t0 = performance.now(), dur = 3800;
+    function pt(t) {
+      var row = Math.min(rows - 1, Math.floor(t * rows)), k = t * rows - row, ltr = row % 2 === 0;
+      var x = (ltr ? k : 1 - k) * (W + r * 2) - r, y = (row + .5) * (H / rows) + Math.sin(k * 9) * r * .2;
+      return { x: x, y: y, ltr: ltr };
+    }
+    (function step(now) {
+      if (!auto) return;
+      var t = Math.min(1, (now - t0) / dur), p = pt(t);
+      stroke(p.x, p.y, r);
+      wmixEl.style.left = p.x + 'px'; wmixEl.style.top = p.y + 'px';
+      wmix.look({ x: p.ltr ? .8 : -.8, y: .5 });
+      if (t < 1) requestAnimationFrame(step);
+      else { ctx.clearRect(0, 0, W, H); measure(); auto = false; erase = false; wmix.burst(); setTimeout(function () { wall.classList.remove('is-auto'); }, 900); }
+    })(t0);
+  };
+  /* The painted words fill the wall's measure */
+  function fitWall() {
+    var w2 = wall.querySelector('.wall__sketch .wl-2'); wall.style.removeProperty('--fit');
+    var avail = wall.clientWidth * .9, used = w2.getBoundingClientRect().width;
+    wall.style.setProperty('--fit', parseFloat(getComputedStyle(w2).fontSize) * avail / used + 'px');
+  }
+  document.fonts.ready.then(function () { fitWall(); size(); }); addEventListener('resize', function () { fitWall(); size(); }); size();
+
+  /* ---------- Pick the feeling ---------- */
+  var sentence = document.getElementById('sentence'), card = document.getElementById('card'), go = document.getElementById('go');
+  var cmix = MixKit.mount(document.getElementById('cardMix'), { lid: 'peek', look: 'pointer' });
+  var sector = 'café', feels = [];
+  var nouns = { 'café': 'A café', nursery: 'A nursery', clinic: 'A clinic', workplace: 'A workplace' };
+  var colours = {}; document.querySelectorAll('.sw').forEach(function (s) { colours[s.dataset.f] = s.style.getPropertyValue('--c'); });
+  function slot(word, k, fresh) {
+    if (!word) return '<span class="slot">feeling</span>';
+    var c = colours[word], light = /A9C2E8|8FB0E0|DCE7FA|B9BEC8/.test(c);
+    return '<span class="slot is-filled' + (fresh ? ' is-pop' : '') + '" style="--hi:' + (light ? c : c + '55') + '">' + word + '</span>';
+  }
+  function render(fresh) {
+    sentence.innerHTML = nouns[sector] + ' that feels ' + slot(feels[0], 0, fresh === 0) + ' <span style="white-space:nowrap">and ' + slot(feels[1], 1, fresh === 1) + '.</span>';
+    document.querySelectorAll('.sw').forEach(function (s) { s.setAttribute('aria-pressed', feels.indexOf(s.dataset.f) > -1); });
+    var done = feels.length === 2;
+    go.setAttribute('aria-disabled', !done);
+    if (done) { cmix.lid('open').arm('wave'); setTimeout(function () { cmix.burst(); }, 200); } else cmix.arm('none').lid(feels.length ? 'open' : 'peek');
+  }
+  function add(f) {
+    var i = feels.indexOf(f);
+    if (i > -1) { feels.splice(i, 1); render(); return; }
+    if (feels.length === 2) feels.shift();
+    feels.push(f); cmix.squash(); render(feels.length - 1);
+  }
+  document.getElementById('sectors').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    sector = b.dataset.s; this.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); render();
+  });
+  document.getElementById('reset').onclick = function () { feels = []; render(); };
+
+  /* Drag a swatch onto the card; a tap or Enter does the same */
+  document.querySelectorAll('.sw').forEach(function (sw) {
+    var ghost = null, sx = 0, sy = 0, moved = false;
+    sw.addEventListener('pointerdown', function (e) {
+      if (e.button) return; sx = e.clientX; sy = e.clientY; moved = false; sw.setPointerCapture(e.pointerId);
+    });
+    sw.addEventListener('pointermove', function (e) {
+      if (!sw.hasPointerCapture(e.pointerId)) return;
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+      if (!moved) { moved = true; var r = sw.getBoundingClientRect(); ghost = sw.cloneNode(true); ghost.classList.add('is-drag'); ghost.style.width = r.width + 'px'; document.body.appendChild(ghost); ghost.ox = e.clientX - r.left; ghost.oy = e.clientY - r.top; }
+      ghost.style.left = (e.clientX - ghost.ox) + 'px'; ghost.style.top = (e.clientY - ghost.oy) + 'px';
+      var c = card.getBoundingClientRect(), over = e.clientX > c.left && e.clientX < c.right && e.clientY > c.top && e.clientY < c.bottom;
+      card.classList.toggle('is-over', over); cmix.lookAt(e.clientX, e.clientY);
+    });
+    sw.addEventListener('pointerup', function (e) {
+      if (!moved) return;
+      var over = card.classList.contains('is-over');
+      card.classList.remove('is-over'); if (ghost) ghost.remove(); ghost = null;
+      if (over && feels.indexOf(sw.dataset.f) < 0) add(sw.dataset.f);
+      sw.dataset.dragged = '1'; setTimeout(function () { delete sw.dataset.dragged; }, 0);
+    });
+    sw.addEventListener('click', function () { if (sw.dataset.dragged) return; add(sw.dataset.f); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

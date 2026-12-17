@@ -1,0 +1,8 @@
+.nf { padding-block: clamp(3rem, 8vw, 7rem); border-top: var(--hair) solid var(--rule); }
+.nf__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.nf__wall { position: relative; aspect-ratio: 4 / 5; border: 2px dashed var(--rule-strong-c); display: grid; place-items: center; background: var(--bg-alt); }
+.nf__code { font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: clamp(4rem, 14vw, 11rem); color: var(--accent-text); opacity: .18; line-height: 1; }
+.nf__copy { display: grid; gap: 1.25rem; justify-items: start; }
+.nf__copy h1 { margin: 0; color: var(--accent-text); }
+.nf__mix { position: absolute; width: clamp(80px, 10vw, 140px); inset-inline-start: clamp(30%, 33vw, 38%); bottom: -1rem; }
+@media (max-width: 800px) { .nf__grid { grid-template-columns: 1fr; } .nf__wall { aspect-ratio: 16 / 9; } .nf__mix { inset-inline-start: auto; inset-inline-end: 0; bottom: auto; top: 0; width: 80px; } }

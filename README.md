@@ -1,75 +1,274 @@
-# Muralize | مورالايز
+# MURALIZE — official website
 
-Bilingual (English / Arabic) website for **Muralize**, a brand story mural studio in Amman, Jordan, founded by Jood Hamed.
+The bilingual (English / Arabic) website of MURALIZE, a creative mural studio in Amman, Jordan.
 
-> Every wall starts with your story. · كل جدارية بتبدأ بقصتك.
+*Story first. Wall second.*
 
-It's a static single-page site in plain HTML, CSS and JavaScript. There's no build step and no dependencies.
+* Real pages for both languages under `/en/…` and `/ar/…`, with a genuine right-to-left Arabic layout.
+* Light and dark themes. The first visit follows the device setting, and the visitor's choice is remembered.
+* The approved commercial on the homepage, with an accessible custom player, subtitles and a scene-by-scene transcript.
+* Mix, the studio's paint-tin magician, as a living guide (an SVG built from independent parts).
+* A seven-step questionnaire with server-side validation, secure uploads and spam protection. It never
+  pretends to send when no delivery is configured.
+* A portfolio system ready for the first four real projects. Until then it shows an honest “being painted” state.
 
-## Run it
+---
 
-Serve the folder with any static server:
+## 1. Run it locally
+
+Requirements: **Node.js 20.12 or newer** (22 recommended).
 
 ```bash
-python3 -m http.server 8000
+npm install
 ```
 
-Then open http://localhost:8000. Opening `index.html` directly also works. It deploys as-is to GitHub Pages, Netlify, Vercel or any static host.
-
-## Structure
-
-```
-index.html            Shell: header, <main>, footer, signature SVG symbol
-css/styles.css        Design system (Plaster / Ink / Stone / Signature), mobile-first, logical properties for RTL
-js/i18n.js            Localization dictionary: every visible string, in `en` and `ar`
-js/config.js          WhatsApp number, email, Instagram, optional form endpoint and hero video
-js/app.js             Hash router, page renderers, language switching, form handling
-assets/img/           Placeholder photography (generated; see below)
-assets/favicon.svg
-tools/                Script that regenerates the placeholder images
+```bash
+npm run dev
 ```
 
-### Pages (hash routes)
+Open <http://localhost:5173>. `npm run dev` starts the website (with hot reload) **and** the enquiry API
+together. Without any configuration, the questionnaire runs as a clearly labelled **development preview**:
+it works fully but its Send button is disabled.
 
-| Route | Page |
+To try a real submission locally, have the API save enquiries to a private folder:
+
+```bash
+cp .env.example .env
+```
+
+Then set `ENQUIRY_STORE_DIR=data/enquiries` in `.env` (that folder is git-ignored) and restart `npm run dev`.
+
+### Other commands
+
+| Command | What it does |
 | --- | --- |
-| `#/` | Home: hero, five pillars, featured work, promise, CTA |
-| `#/work` (`#/work/sila`, `#/work/bustan`, `#/work/nada`) | Case studies |
-| `#/how-it-works` | Story First method, project types, FAQ |
-| `#/who-it-is-for` (`/cafes`, `/schools`, `/clinics`, `/workplaces`) | Sector tabs |
-| `#/about` | Jood Hamed, the gap Muralize fills, philosophy, talks and press |
-| `#/start` (`?sector=cafe\|school\|clinic\|workplace`) | Project inquiry form |
+| `npm run build` | Type-checks, builds the site into `dist/`, and writes a real HTML head for every page in both languages (titles, descriptions, canonical, hreflang, Open Graph, sitemap, robots). |
+| `npm start` | Serves the built site **and** the API from one Node process (production). |
+| `npm run build:drafts` | A build that also shows draft portfolio entries (for private review only). |
+| `npm run test:api` | Tests for the enquiry API: validation, spam checks, file sniffing, rate limits, origin check, delivery, static serving. |
+| `npm run typecheck` | TypeScript only. |
+| `npm run media` | Re-encodes the commercial from the master in `brand/commercial/` (needs `ffmpeg`). |
 
-### Language
+---
 
-- The toggle in the header switches every string and flips `lang` and `dir` on `<html>`. Layout uses CSS logical properties, so it mirrors cleanly.
-- The choice is saved in `localStorage`. On a first visit the browser language decides. `?lang=ar` forces Arabic.
-- To edit copy, change `js/i18n.js`. Both trees share the same keys.
+## 2. Project structure
 
-## Before launch
-
-1. **Contact details:** set the real WhatsApp number, email and Instagram in `js/config.js`. The current values are placeholders.
-2. **Form delivery:** set `formEndpoint` in `js/config.js` to a service that accepts multipart POST (Formspree, Getform, or your own API). With no endpoint, the form validates, confirms on screen and offers to send the details on WhatsApp. Nothing is stored or emailed.
-3. **Case studies:** Sila Coffee, Bustan Early Years and Nada Paediatric Clinic, with their owners and testimonials, are realistic **placeholders**. Replace them in `js/i18n.js` (`cases`) with real projects and approved quotes.
-4. **Photography:** replace the files in `assets/img/` with real daylight photos, keeping the file names:
-   - `{cafe|kids|clinic}-before.jpg` and `-after.jpg`: wide shots, same angle, 16:10
-   - `{cafe|kids|clinic}-detail-1..3.jpg`: square close-ups
-   - `office-after.jpg` (workplaces sector), `studio.jpg` (About)
-5. **Reveal video:** set `heroVideo` in `js/config.js` to an MP4. Without one, the poster frame is shown.
-6. **Talks and press:** fill in `about.pressItems` in `js/i18n.js`.
-
-## Placeholder images
-
-The images in `assets/img/` are procedurally painted interior renders in warm plaster and terracotta tones, so the layout looks real before photos exist. To regenerate them (needs Node and Playwright with Chromium):
-
-```bash
-node tools/render-placeholders.cjs
+```
+brand/                      Original brand files (read-only references)
+  commercial/               The approved commercial master. Never edited.
+  logos/                    Official logo files as supplied
+archive/previous-website/   The old website, preserved unchanged for reference
+public/
+  media/                    Web versions of the commercial + posters (generated by `npm run media`)
+  brand/                    Favicons, app icons, social-preview images (made from the official logos)
+  portfolio/<slug>/         Photos and video for each real project
+shared/
+  enquiry.js                Questionnaire options, limits and validation (used by the site AND the server)
+  seo.json                  Page addresses, titles and descriptions in both languages
+server/
+  index.mjs                 Production server: static files, security headers, gzip, video byte-ranges, /api
+  enquiry.mjs               The enquiry endpoint: parsing, limits, spam checks, delivery
+  format.mjs                How an enquiry is laid out in the studio's email
+  enquiry.test.mjs          API tests
+scripts/                    dev runner, head prerendering, video encoding
+src/
+  i18n/en.ts, i18n/ar.ts    ALL website copy, in both languages
+  config/site.ts            Public contact details (read from environment variables)
+  content/portfolio/        Portfolio data + how-to (see its README)
+  components/               Header, footer, commercial player, Mix, editorial blocks…
+  art/                      The concept illustrations (all original SVG)
+  pages/                    One file per page
+  questionnaire/            Questionnaire state, fields, steps and submission
+  styles/                   Design tokens (colour, type, spacing, themes) and base styles
 ```
 
-## Copy rules (for anyone editing text)
+---
 
-- Speak like an artist who understands business. Short sentences, simple words.
-- The client's brand comes first, the wall second.
-- No exclamation marks or hype words ("amazing", "stunning", "cute", "pretty wall").
-- Never use "decoration", "drawing", "doodle", "wallpaper", "cheap", "offer" or "discount".
-- Never show public prices per square metre. Every project gets a fixed quote after the first meeting.
+## 3. Editing the website
+
+### Copy (text)
+All text lives in **`src/i18n/en.ts`** and **`src/i18n/ar.ts`**, which have the same structure. Change a
+sentence in both files. TypeScript will refuse to build if the Arabic file is missing a key that the English
+one has, so the two languages cannot drift apart silently.
+
+Page titles and search descriptions are in **`shared/seo.json`**.
+
+### Contact details
+Nothing is invented. Every channel stays hidden until you provide it. Set these in `.env` before building:
+
+```
+VITE_CONTACT_EMAIL=
+VITE_CONTACT_PHONE=
+VITE_WHATSAPP_NUMBER=      # digits only, international format, e.g. 9627XXXXXXXX
+VITE_INSTAGRAM_HANDLE=     # without @
+VITE_SITE_URL=             # e.g. https://www.yourdomain.com
+```
+
+They then appear automatically in the footer, the “Prefer to talk directly?” panel and the privacy notice.
+
+### Colours, type and spacing
+`src/styles/tokens.css` holds the whole visual system: Paper `#F6F3EC`, Powder Blue `#8FB0E0`, Velvet
+`#8E2C3A`, Ink `#1C2033`, Mix's greys, and the light and dark theme roles. Change a token there rather than
+in individual components.
+
+### Questionnaire options
+Option lists (business types, moods, directions, palettes, timings…) and limits (file sizes, text lengths) are
+in **`shared/enquiry.js`**. Their labels are in the `start` section of the copy files.
+
+### Portfolio
+See **[`src/content/portfolio/README.md`](src/content/portfolio/README.md)**: a step-by-step guide to publishing
+a real project, including where photos go and the full data structure.
+
+### The commercial
+The master file in `brand/commercial/` is never modified. To refresh the web versions, run `npm run media`.
+It writes 1080p and 720p MP4 (H.264) and WebM (VP9) files plus posters to `public/media/`. The player chooses
+the size by screen width and pixel density, starts **muted** (never with sound), pauses when off-screen,
+and does not autoplay for visitors who prefer reduced motion. Subtitles are the commercial's own on-screen lines,
+timed in the copy files (`film.cues`). The film has music and no dialogue, so the transcript describes the scenes.
+
+---
+
+## 4. Enquiries: how the questionnaire is delivered
+
+The questionnaire posts to `/api/enquiry` on the same server. The server checks everything again (the
+browser's checks are only for convenience):
+
+* the same validation rules as the site (`shared/enquiry.js`): a name plus an email **or** phone, a valid
+  business type, a sensible wall size and length limits on every text field
+* uploads: at most 8 files, 10 MB each, 40 MB in total. Only JPEG, PNG, WebP, HEIC/HEIF and PDF are accepted,
+  identified by their **content**, not their name. File names are cleaned.
+* spam: a hidden “honeypot” field, a minimum time to fill in the form, a rate limit per visitor, and posts
+  from other websites are refused
+* explicit consent, ticked by the visitor on the review step
+
+It then delivers the enquiry through **any combination** of these channels (configure at least one):
+
+| Channel | Settings | Notes |
+| --- | --- | --- |
+| **Email** (recommended) | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `ENQUIRY_TO`, `ENQUIRY_FROM` | A formatted email with the answers and the uploaded files attached. *Reply* goes straight to the visitor's email. Works with any mailbox that offers SMTP (Google Workspace, Microsoft 365, Zoho…) or a transactional email service. |
+| **Webhook** | `ENQUIRY_WEBHOOK_URL`, `ENQUIRY_WEBHOOK_SECRET` | JSON with the answers and file names. Signed with `X-Muralize-Signature: sha256=<HMAC>`. Useful for a CRM, Make/Zapier or a spreadsheet. |
+| **Private folder** | `ENQUIRY_STORE_DIR` | Saves each enquiry (JSON, a readable text summary and the files) on the server with owner-only permissions. Choose a folder outside the website files and back it up. |
+
+The visitor only sees **success** when at least one channel actually accepted the enquiry. They then get a
+reference such as `MRL-270312-4F9A1C`. If delivery fails, they see an honest error and their answers stay on
+the page so they can retry. With **no channel configured**, the site says so (“Development preview”) and
+the Send button stays disabled. Nothing is silently discarded.
+
+**Privacy on the visitor's device:** only non-personal choices (business type, moods, styles…) and the current
+step are kept in the browser's *session* storage, so switching page or language doesn't lose progress. That
+storage is cleared when the tab is closed. Name, email, phone, notes, consent and uploaded files are **never**
+stored in the browser. Theme and language choices are remembered in local storage. There are no cookies,
+analytics or third-party scripts.
+
+**Secrets** (SMTP password, webhook secret) live only in the server's environment / `.env`, which is git-ignored.
+Nothing secret is ever sent to the browser. Only `VITE_*` values are public.
+
+---
+
+## 5. Deployment
+
+**Not deployed.** Nothing has been published. Deploy only once you approve.
+
+The site is a Node application (the API needs a server), so it suits any host that runs Node 20+:
+a VPS (e.g. DigitalOcean, Hetzner, Lightsail), Render, Railway or Fly.io.
+
+```bash
+npm ci
+npm run build
+NODE_ENV=production npm start
+```
+
+The server listens on `PORT` (default 8787). Recommended setup:
+
+1. Put it behind HTTPS (the host's built-in TLS, or Caddy/Nginx as a reverse proxy).
+   Behind a proxy, set `TRUST_PROXY=true` so rate limiting sees real visitor addresses.
+2. Set the environment variables from `.env.example` in the host's settings (not in the repository).
+3. Set `VITE_SITE_URL` (and/or `SITE_URL`) **before building**, so canonical links, hreflang and
+   `sitemap.xml` use the real domain. Then submit `https://<domain>/sitemap.xml` in Google Search Console.
+4. Keep `ENQUIRY_STORE_DIR` (if used) on persistent storage, outside `dist/`.
+
+The server already sends security headers (Content-Security-Policy, X-Frame-Options, nosniff,
+Referrer-Policy, Permissions-Policy), caches hashed assets for a year, gzips text and supports byte-range
+requests so the video streams and seeks.
+
+*If you prefer static hosting* (Netlify, Vercel, Cloudflare Pages), the `dist/` folder works as a static
+site. The questionnaire then needs `VITE_ENQUIRY_ENDPOINT` to point at a deployed copy of the API (or a
+port of `server/enquiry.mjs` to that platform's functions). Without it, the questionnaire stays in preview mode.
+
+### Services that may cost money
+None is required to run the code. To go live you will need:
+* **Hosting** that runs Node (typically from a few USD a month).
+* **A domain name.**
+* **An email account with SMTP**, if you want enquiries by email. Your existing business mailbox usually
+  includes this. A transactional email service is optional.
+
+---
+
+## 6. Search engines and sharing
+
+* Every page has its own title and description in both languages (`shared/seo.json`), focused on custom
+  murals for businesses in Amman, Jordan.
+* `npm run build` writes a real HTML file per page and language, so crawlers see correct metadata without
+  running JavaScript.
+* `hreflang` links connect each English page to its Arabic version (`x-default` is English).
+* Social previews use `public/brand/og-en.jpg` / `og-ar.jpg`, made from the official lockups.
+* Draft projects and the 404 page are `noindex`. Unknown addresses return a real 404 status.
+
+---
+
+## 7. Quality checks carried out
+
+* All pages in **English and Arabic × light and dark × desktop (1440 px) and mobile (390 px)**, all 56
+  combinations: no horizontal overflow, no console errors, correct direction and theme, every image has
+  alternative text. Visually inspected.
+* **Reduced motion**: all content visible without animation, and the film does not autoplay.
+* **Keyboard**: logical tab order in both directions, a visible focus style on every control, a skip link, a
+  focus-trapped mobile menu (Escape closes), and every questionnaire step moves focus to its heading. Errors
+  are summarised with links to each field.
+* **Questionnaire end to end** against the production server: validation, upload screening, review, consent,
+  delivery, reference number, and no personal data left in browser storage afterwards.
+* **API tests**: `npm run test:api` (11 tests).
+
+---
+
+## 8. Assets and licences
+
+| Asset | Source | Licence |
+| --- | --- | --- |
+| Commercial, logos, Mix character | MURALIZE (supplied by the studio) | Owned by MURALIZE. **Please confirm the commercial's soundtrack is licensed for use on the website.** |
+| Bricolage Grotesque | Mathieu Triay / Google Fonts via Fontsource | SIL Open Font License 1.1 |
+| Instrument Serif, Instrument Sans | Instrument / Google Fonts via Fontsource | SIL Open Font License 1.1 |
+| Noto Kufi Arabic | Google via Fontsource | SIL Open Font License 1.1 |
+| Amiri | Khaled Hosny via Fontsource | SIL Open Font License 1.1 |
+| IBM Plex Sans Arabic | IBM via Fontsource | SIL Open Font License 1.1 |
+| Concept illustrations, icons, Mix SVG | Drawn for this website | Owned by MURALIZE |
+| React, React Router, Vite | npm | MIT |
+| busboy | npm | MIT |
+| Nodemailer | npm | MIT-0 |
+
+Fonts are self-hosted, so the website loads nothing from third-party servers. OFL fonts may be used
+commercially. The licence only forbids selling the fonts on their own.
+
+---
+
+## 9. Still needed from the studio
+
+These are deliberately left empty rather than invented:
+
+1. **Contact details**: public email, phone, WhatsApp number, Instagram handle (and any other social
+   channels). Also confirm whether to show an address or service area beyond “Amman, Jordan”.
+2. **Enquiry delivery**: the mailbox that should receive enquiries, plus its SMTP details (or a webhook /
+   storage choice).
+3. **Domain** and **hosting** choice, then approval to deploy.
+4. **Privacy notice review**: the notice describes exactly what the site does today. Please have it reviewed,
+   add the studio's contact details, and confirm any retention period you want to state.
+5. **The first four projects**: real photos (before, process, after), stories, client permission and,
+   optionally, testimonials.
+6. **Commercial soundtrack licence** for web use (see above).
+7. Optional: an Arabic voice or caption review by a native copy editor for brand tone. The copy follows the
+   approved lines (كل جدارية بتبدأ بقصتك، شوفها قبل ما نرسمها).
+8. Optional: analytics. None is installed. If you want it, choose a privacy-friendly option and update the
+   privacy notice and Content-Security-Policy.
+
+Things the copy intentionally does **not** state, because they were not provided: prices, deposits,
+timelines, revision limits, response times, warranties, awards, statistics or client numbers.

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MURALIZE · Homepage directions for review</title>
+<link rel="icon" href="../public/brand/favicon-32.png" />
+<link rel="stylesheet" href="assets/base.css" />
+<style>
+/* Deliberately neutral, so it doesn't favour any of the three directions. */
+body { background: #EDEBE6; color: var(--ink); font: 400 16px/1.55 'Instrument Sans', system-ui, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 56px 24px 120px; }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 24px; border-bottom: 1px solid rgba(28, 32, 51, .2); padding-bottom: 22px; }
+h1 { margin: 0; font: 600 26px/1.2 'Instrument Sans', sans-serif; }
+.top p { margin: 0; color: #5A5F70; max-width: 32em; }
+.list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+a.card { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; background: #fff; border-radius: 10px; padding: 22px; text-decoration: none; box-shadow: 0 0 0 1px rgba(28, 32, 51, .08); transition: box-shadow .25s, transform .25s; }
+a.card:hover, a.card:focus-visible { box-shadow: 0 0 0 2px var(--ink); transform: translateY(-2px); }
+.letter { font: 600 13px/1 'Instrument Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #5A5F70; }
+.card h2 { margin: 4px 0 0; font: 600 22px/1.2 'Instrument Sans', sans-serif; }
+.card ul { margin: 0; padding-left: 18px; color: #3C4154; font-size: 15px; }
+.card li { margin: 4px 0; }
+.open { font-weight: 600; font-size: 15px; }
+.notes { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; color: #3C4154; font-size: 15px; }
+.notes div { background: rgba(255, 255, 255, .55); border-radius: 10px; padding: 18px 20px; }
+.notes h3 { margin: 0 0 6px; font: 600 15px/1.3 'Instrument Sans', sans-serif; color: var(--ink); }
+.notes p { margin: 0 0 6px; }
+kbd { font: 600 12px/1 'Instrument Sans', sans-serif; border: 1px solid rgba(28, 32, 51, .3); border-bottom-width: 2px; border-radius: 4px; padding: 2px 6px; }
+@media (max-width: 860px) { .list, .notes { grid-template-columns: 1fr; } .top { flex-direction: column; align-items: start; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>MURALIZE: three homepage directions</h1>
+    <p>Each is a working prototype of the top of the homepage: navigation, the film, and the first sections after it. Use the bar at the bottom of any page, or keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, to switch.</p>
+  </div>
+
+  <div class="list">
+    <a class="card" href="a.html">
+      <div><span class="letter">Concept A</span><h2>Bold editorial</h2></div>
+      <ul>
+        <li>A broadsheet for walls: masthead, folios, rules and figure captions</li>
+        <li>A headline set to the full measure; letters widen under your cursor</li>
+        <li>The film as “Fig. 1”, with text controls</li>
+        <li>The manifesto as a typographic ranking: STORY first, wall second</li>
+        <li>An index of the four kinds of space that opens row by row</li>
+      </ul>
+      <span class="open">Open concept A →</span>
+    </a>
+    <a class="card" href="b.html">
+      <div><span class="letter">Concept B</span><h2>Immersive cinematic</h2></div>
+      <ul>
+        <li>Opens in the dark like a screening: title card, then the film projects open</li>
+        <li>Three scenes (story, space, mural) as the light comes up</li>
+        <li>Mix starts as two eyes in the dark and ends up painting</li>
+        <li>A spotlight you move across the dark to find your kind of space</li>
+        <li>A closing end card</li>
+      </ul>
+      <span class="open">Open concept B →</span>
+    </a>
+    <a class="card" href="c.html">
+      <div><span class="letter">Concept C</span><h2>Artistic playground</h2></div>
+      <ul>
+        <li>The studio table: paper grain, tape, paint chips and margin notes</li>
+        <li>The film taped up, with Mix watching it and reacting to the controls</li>
+        <li>Paint over a pencil sketch yourself, then let Mix reveal the finished wall</li>
+        <li>Drag feelings onto a brief card to write your own project brief</li>
+      </ul>
+      <span class="open">Open concept C →</span>
+    </a>
+  </div>
+
+  <div class="notes">
+    <div>
+      <h3>What these are</h3>
+      <p>Direction studies for the homepage only, in English and light mode. Arabic, dark mode and the other pages follow once a direction is chosen.</p>
+      <p>Links inside the concepts are placeholders. The live website and its enquiry form are unchanged.</p>
+    </div>
+    <div>
+      <h3>Shared across all three</h3>
+      <p>The commercial plays as a standalone film, muted until you turn the sound on. Nothing from it is reused as artwork on the page.</p>
+      <p>Brand colours, typefaces, the logo and Mix are the same in each; only the direction changes.</p>
+    </div>
+  </div>
+</div>
+<script src="assets/common.js"></script>
+</body>
+</html>
